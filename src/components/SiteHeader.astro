@@ -43,12 +43,12 @@ import { site } from "../data/site";
     animation: changeHeader linear both;
     animation-timeline: scroll(root);
     animation-fill-mode: forwards;
-    animation-range: 400px 600px;
+    animation-range: 400px 800px;
 
   }
 
   @keyframes changeHeader {
-    from {
+    0% {
       position: fixed;
       opacity: 0%;
       width: 100%;
@@ -56,7 +56,13 @@ import { site } from "../data/site";
       left: 50%;
       transform: translateX(-50%);
     }
-    to {
+
+    50% {
+      top: 100%;
+      opacity: 0%;
+    }
+
+    100% {
       position: fixed;
       opacity: 100%;
       top: 80%;
