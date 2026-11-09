@@ -1,0 +1,230 @@
+---
+import { radio } from "../../data/radio";
+
+const hasStations = radio.stations.length > 0;
+const initialStation = radio.stations[0];
+---
+
+<aside
+  class="radio-player"
+  aria-label="Ambient radio"
+  data-radio-player
+  data-default-volume={radio.defaultVolume}
+>
+  <script
+    type="application/json"
+    data-radio-config
+    set:html={JSON.stringify({
+      apiBase: radio.apiBase,
+      fallbackApiBases: radio.fallbackApiBases,
+      stations: radio.stations,
+    })}
+  ></script>
+
+  <div class="radio-player__bar">
+    <span class="radio-player__signal" aria-hidden="true"></span>
+    <div class="radio-player__identity">
+      <span class="radio-player__kicker">Deep space radio</span>
+      <span class="radio-player__status" data-radio-status aria-live="polite">
+        {hasStations ? "Ready. Press play when you want sound." : "No stations configured."}
+      </span>
+    </div>
+
+    {
+      hasStations && (
+        <label class="radio-player__select-label">
+          <span class="sr-only">Station</span>
+          <select data-radio-station class="radio-player__select">
+            {radio.stations.map((station, index) => (
+              <option value={index}>{station.label}</option>
+            ))}
+          </select>
+        </label>
+      )
+    }
+
+    <button
+      class="radio-player__toggle"
+      type="button"
+      data-radio-toggle
+      disabled={!hasStations}
+    >
+      <span data-radio-toggle-label>{hasStations ? "Play" : "Offline"}</span>
+    </button>
+  </div>
+
+  {hasStations && (
+    <div class="radio-player__controls">
+      <label class="radio-player__volume">
+        <span class="sr-only">Volume</span>
+        <input
+          type="range"
+          min="0"
+          max="1"
+          step="0.05"
+          value={radio.defaultVolume}
+          data-radio-volume
+        />
+      </label>
+      {
+        initialStation?.homepage && (
+          <a
+            class="radio-player__home"
+            href={initialStation.homepage}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Station info <span aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+    </div>
+  )}
+
+  <audio data-radio-audio preload="none"></audio>
+
+  {
+    !hasStations && (
+      <p class="radio-player__empty">
+        Add curated stations in <code>src/data/radio.ts</code>, then enable
+        <code>features.radio</code> in <code>src/data/site.ts</code>.
+      </p>
+    )
+  }
+</aside>
+
+<style>
+  .radio-player {
+    position: fixed;
+    inset-inline-end: var(--space-4);
+    inset-block-end: var(--space-4);
+    z-index: var(--z-radio);
+    width: min(28rem, calc(100% - 2rem));
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: rgb(16 20 25 / 94%);
+    box-shadow: var(--shadow-panel), var(--shadow-glow);
+    backdrop-filter: blur(14px);
+  }
+
+  .radio-player__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .radio-player__signal {
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 14px var(--color-accent);
+  }
+
+  .radio-player__identity {
+    display: grid;
+    min-width: 0;
+    flex: 1;
+    gap: 0.1rem;
+  }
+
+  .radio-player__kicker {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .radio-player__status {
+    overflow: hidden;
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .radio-player__select {
+    max-width: 9rem;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 0.75rem;
+  }
+
+  .radio-player__toggle {
+    min-height: 2.25rem;
+    padding-inline: var(--space-3);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+  }
+
+  .radio-player__toggle:disabled {
+    border-color: var(--color-border);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+  }
+
+  .radio-player__controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-block-start: var(--space-2);
+  }
+
+  .radio-player__volume {
+    display: flex;
+    flex: 1;
+  }
+
+  .radio-player__volume input {
+    width: 100%;
+    accent-color: var(--color-accent);
+  }
+
+  .radio-player__home {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-decoration: none;
+  }
+
+  .radio-player__home:hover {
+    color: var(--color-accent);
+  }
+
+  .radio-player__empty {
+    margin: var(--space-2) 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+  }
+
+  .radio-player__empty code {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+  }
+
+  @media (max-width: 36rem) {
+    .radio-player {
+      inset-inline: var(--space-2);
+      inset-block-end: var(--space-2);
+      width: auto;
+    }
+
+    .radio-player__bar {
+      flex-wrap: wrap;
+    }
+  }
+</style>
+
+<script>
+  import "../../scripts/radio";
+</script>

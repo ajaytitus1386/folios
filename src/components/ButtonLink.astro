@@ -1,0 +1,77 @@
+---
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary" | "ghost";
+  external?: boolean;
+}
+
+const { href, variant = "primary", external = false } = Astro.props;
+const target = external ? "_blank" : undefined;
+const rel = external ? "noreferrer" : undefined;
+---
+
+<a
+  class:list={["button-link", `button-link--${variant}`]}
+  href={href}
+  target={target}
+  rel={rel}
+>
+  <slot />
+</a>
+
+<style>
+  .button-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-5);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition:
+      background var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-standard);
+  }
+
+  .button-link:hover {
+    transform: translateY(-1px);
+  }
+
+  .button-link--primary {
+    background: var(--color-accent);
+    color: var(--color-canvas-deep);
+  }
+
+  .button-link--primary:hover {
+    background: var(--color-accent-strong);
+    color: var(--color-canvas-deep);
+  }
+
+  .button-link--secondary {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .button-link--secondary:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .button-link--ghost {
+    border-color: transparent;
+    color: var(--color-text-muted);
+  }
+
+  .button-link--ghost:hover {
+    color: var(--color-accent);
+  }
+</style>

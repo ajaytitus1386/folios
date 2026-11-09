@@ -1,0 +1,280 @@
+# Quick reference
+
+Short map for day-to-day edits after the Astro scaffold.
+
+## Commands
+
+```bash
+npm ci          # clean install from the lockfile
+npm run dev     # local site; drafts are visible here
+npm run check   # Astro/TypeScript/content checks
+npm run build   # checks + static build into dist/
+npm run preview # preview the built dist/
+```
+
+Use `npm run build` before committing content or component changes.
+
+## What lives where
+
+| I want to... | Put it here |
+| --- | --- |
+| Add a reusable page component | `src/components/` |
+| Add a low-level UI primitive | `src/components/ui/` |
+| Add a component used inside MDX | `src/components/mdx/` |
+| Add the optional solar-system hero | `src/components/hero/` |
+| Add the optional radio player | `src/components/radio/` and `src/scripts/radio.ts` |
+| Add a page or route | `src/pages/` |
+| Add a shared page shell | `src/layouts/` |
+| Add site identity, nav, contact, feature flags | `src/data/site.ts` |
+| Add verified work history | `src/data/experience.ts` |
+| Configure the optional solar hero | `src/data/hero.ts` |
+| Configure the optional radio stations | `src/data/radio.ts` |
+| Add global design tokens | `src/styles/tokens.css` |
+| Add base element styles | `src/styles/global.css` |
+| Style rendered MDX | `src/styles/prose.css` |
+| Add local fonts | `public/fonts/` + `src/styles/fonts.css` |
+| Add a project | `src/content/projects/<name>.mdx` |
+| Add a post | `src/content/posts/<name>.mdx` |
+| Change publication/sort rules | `src/lib/content.ts` |
+| Change metadata fields | `src/content.config.ts` |
+| Change production URL metadata | `astro.config.mjs` + `src/data/site.ts` |
+| Change Cloudflare headers | `public/_headers` |
+| Change Node pin | `.node-version` |
+
+## Add a component
+
+1. Create a focused `.astro` file in `src/components/` (or the relevant subfolder).
+2. Define a typed `Props` interface in the frontmatter.
+3. Use `class:list` for variants and slots for composition.
+4. Keep layout/content copy out of the component when it belongs in `src/data/` or MDX.
+5. Put component geometry in the component's scoped `<style>` block.
+6. Use global tokens from `tokens.css`; do not hard-code a new palette.
+7. Add a usage example on the page that needs it.
+
+Small example:
+
+```astro
+---
+interface Props {
+  title: string;
+  tone?: "cyan" | "amber";
+}
+
+const { title, tone = "cyan" } = Astro.props;
+---
+
+<section class:list={["panel", `panel--${tone}`]}>
+  <h2>{title}</h2>
+  <slot />
+</section>
+```
+
+Promote a component into `src/components/` when it is reused. Keep one-off markup in the page until then. Do not create a second near-identical card/button.
+
+### Add a component inside MDX
+
+1. Create the component under `src/components/mdx/`.
+2. Import it at the top of the MDX file with a path relative to that MDX file.
+3. Use it in the body.
+
+```mdx
+import Callout from "../../components/mdx/Callout.astro";
+
+<Callout tone="amber" title="Implementation note">
+  This is a note, not a verified result.
+</Callout>
+```
+
+No React integration is needed for `.astro` components.
+
+### shadcn and other component libraries
+
+The baseline deliberately has no React, Tailwind, or shadcn. Do not add them for static layout.
+
+If a genuinely interactive component justifies the cost, read the [implementation plan section on shadcn](implementation-plan.md#62-shadcn-as-an-optional-island-layer) first. The short version:
+
+- shadcn's Astro path currently adds React and Tailwind.
+- Put generated code under `src/components/shadcn/`, separate from native components.
+- Use it only inside a hydrated island; static sections stay `.astro`.
+- Map shadcn's semantic variables to the existing `--color-*` tokens.
+- Hydrate with `client:visible` or `client:idle`, not `client:load` by default.
+- Re-measure the JS budget before keeping it.
+
+## Add or change styles
+
+### Design tokens
+
+Edit `src/styles/tokens.css` for colors, fonts, spacing, radii, shadows, motion, and z-index. Change the token, not every usage.
+
+Add a new token only when it has a semantic role. Prefer `--color-accent` over a new one-off cyan.
+
+### Global styles
+
+Edit `src/styles/global.css` for resets, body defaults, links, focus, skip links, layout utilities, and reduced motion. Keep accessibility rules here.
+
+### MDX prose
+
+Edit `src/styles/prose.css` for headings, lists, code, tables, quotes, and images inside `.prose`. Rendered MDX descendants may need `:global()` when styled from a scoped parent.
+
+### Component styles
+
+Keep component-specific rules in that component's `<style>` block. Prefer CSS Grid/Flexbox and the shared spacing tokens.
+
+### Fonts
+
+Space Grotesk and JetBrains Mono are installed as local variable WOFF2 files in `public/fonts/`, with OFL notices beside them.
+
+- The family stacks live in `src/styles/tokens.css`.
+- The `@font-face` rules and Unicode ranges live in `src/styles/fonts.css`.
+- The Latin files are preloaded in `src/layouts/BaseLayout.astro`.
+- Latin Extended files load only when needed.
+- To add another family, put the licensed WOFF2 file and notice in `public/fonts/`, add a token stack, add `@font-face` rules, and preload only the critical file.
+
+The site never requests a remote font.
+
+Breakpoints currently used in the scaffold: `40rem`, `48rem`, `60rem`, `64rem`, and `80rem`. Keep new responsive rules consistent with those values.
+
+## Add a project
+
+1. Copy `docs/templates/project.mdx` to `src/content/projects/<kebab-case>.mdx`.
+2. Keep `draft: true` while editing.
+3. Add images under `src/content/projects/<kebab-case>/`.
+4. Fill the required frontmatter:
+
+```yaml
+---
+title: "Project title"
+description: "A specific summary of the problem, contribution, and outcome."
+draft: true
+tags: ["typescript", "design-systems"]
+role: "Your verified contribution"
+status: completed
+stack: ["Astro", "TypeScript", "CSS"]
+featured: false
+order: 100
+---
+```
+
+Optional fields: `cover`, `coverAlt`, `year`, `liveUrl`, `repoUrl`. Only add `liveUrl` or `repoUrl` when the link works and uses HTTPS. If you add `cover`, `coverAlt` is required.
+
+5. Run `npm run dev`; the draft appears with a Draft badge.
+6. Replace the template body with the real case study.
+7. Set `draft: false` when it is approved.
+8. Run `npm run check` and `npm run build`.
+
+The filename becomes the URL: `/projects/<kebab-case>/`. Do not add a `slug` frontmatter field. If you rename a published file, add a redirect in `public/_redirects`.
+
+`featured: true` adds it to the homepage. `order` sorts it; lower numbers appear first.
+
+## Add a post
+
+1. Copy `docs/templates/post.mdx` to `src/content/posts/<kebab-case>.mdx`.
+2. Keep `draft: true` while editing.
+3. Use a real quoted date:
+
+```yaml
+---
+title: "Post title"
+description: "A useful summary of the article."
+draft: true
+tags: ["astro", "interfaces"]
+publishedAt: "2026-11-09"
+---
+```
+
+4. Store article images under `src/content/posts/<kebab-case>/`.
+5. Run `npm run dev` to preview `/posts/<kebab-case>/`.
+6. Set `draft: false` and run `npm run check` and `npm run build`.
+
+Posts sort newest first. A future `publishedAt` is excluded from production even when `draft: false`. Use `updatedAt` for a later correction; do not silently rewrite the publication date.
+
+## Images
+
+- Put optimizable images beside the content file.
+- Use Markdown images in MDX, for example:
+
+```md
+![Meaningful alt text](./project-name/diagram.webp)
+```
+
+- Use frontmatter `cover` for a project/post card; add `coverAlt`.
+- Use `public/` only for stable assets such as the favicon, social image, fonts, and headers.
+- Do not use remote image URLs in content.
+
+## Add or change site data
+
+`src/data/site.ts` owns:
+
+- Name, title, description, intro, about copy.
+- Production URL placeholder.
+- Email and social links.
+- Primary navigation.
+- `features.solarSystem` and `features.radio`.
+
+Keep the URL identical in `src/data/site.ts` and `astro.config.mjs`.
+
+`src/data/experience.ts` owns verified roles. Add only facts you can support; no inferred metrics or generated descriptions.
+
+`src/data/hero.ts` owns the four optional solar bodies. Keep each `href` pointed at a real section or page.
+
+`src/data/radio.ts` owns the optional API base, tags, and curated station list. Do not enable `features.radio` until the stations, fallback URLs, attribution, and privacy notice are approved.
+
+## Add a page
+
+1. Create `src/pages/<route>.astro` (or `src/pages/<route>/index.astro`).
+2. Wrap it in `src/layouts/BaseLayout.astro`.
+3. Use `SectionHeading`, `ButtonLink`, and existing components.
+4. Add the route to `site.nav` if it belongs in the header.
+5. Add the page link to `public/_redirects` only if it replaces an old public URL.
+6. Run `npm run check` and `npm run build`.
+
+Dynamic content routes live in `src/pages/projects/[...id].astro` and `src/pages/posts/[...id].astro`. They generate pages from the content collections; do not create a file per route.
+
+## Publication rules
+
+- `draft: true` is the safe default.
+- Drafts appear in `npm run dev` with a Draft badge.
+- Production builds include only `draft: false`.
+- Posts also require `publishedAt <= build time`.
+- The same predicate drives indexes, detail routes, homepage cards, RSS, and sitemap.
+- Change the policy in `src/lib/content.ts`, not in individual pages.
+
+## Optional features
+
+Both are off in `src/data/site.ts`.
+
+### Solar-system hero
+
+Set `features.solarSystem: true`, then edit `src/data/hero.ts`. The component renders four real links, a mobile 2x2 fallback, and reduced-motion behavior. Keep the links stable; do not animate click targets. See [implementation plan section 9](implementation-plan.md#9-proposed-feature-a-25d-solar-system-hero).
+
+### Radio player
+
+Set `features.radio: true` only after adding curated stations to `src/data/radio.ts`. The shell loads no audio or API data until the visitor presses play. Station streams, fallback URLs, attribution, and the privacy notice need approval. Cross-page persistence is not enabled by default. See [implementation plan section 10](implementation-plan.md#10-proposed-feature-b-radio-player).
+
+## Cloudflare Pages
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Root directory | Blank/`/` when `folios` is the repository root |
+| Node | Numeric value matching `.node-version` |
+| Adapter | None |
+
+Check that `dist/404.html` exists and that unknown URLs return 404, not the homepage. Do not add an SPA catch-all. Use the production domain in `astro.config.mjs` and `src/data/site.ts` before launch.
+
+## Do not edit or commit
+
+- `dist/`, `.astro/`, and `node_modules/`.
+- `package-lock.json` by hand; change dependencies through npm.
+- `docs/design/reference/`; it is an archive, not app code.
+- Planning README files under `public/`; the directory is deployed as-is.
+- The sample `example-project.mdx` and `example-post.mdx` are drafts for layout preview. Delete or replace them when real content exists.
+
+## Related docs
+
+- [Implementation plan](implementation-plan.md)
+- [Architecture](architecture.md)
+- [Content model](content-model.md)
+- [Deployment plan](deployment.md)
+- [Roadmap](roadmap.md)

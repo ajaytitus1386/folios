@@ -1,0 +1,157 @@
+---
+// Decorative static hero artwork. The interactive four-body navigation lives in
+// SolarSystem.astro and is enabled through features.solarSystem.
+---
+
+<div class="hero-orbit" aria-hidden="true">
+  <div class="orbit orbit--outer"></div>
+  <div class="orbit orbit--middle"></div>
+  <div class="orbit orbit--inner"></div>
+  <div class="orbit-node orbit-node--one"></div>
+  <div class="orbit-node orbit-node--two"></div>
+  <div class="orbit-node orbit-node--three"></div>
+  <div class="star"></div>
+  <div class="scan-line"></div>
+</div>
+
+<style>
+  .hero-orbit {
+    position: relative;
+    width: min(34rem, 82vw);
+    aspect-ratio: 1;
+    margin-inline: auto;
+    isolation: isolate;
+  }
+
+  .hero-orbit::before,
+  .hero-orbit::after {
+    content: "";
+    position: absolute;
+    inset: 12%;
+    border: 1px solid var(--color-border-soft);
+    border-radius: 50%;
+    transform: rotate(-16deg) scaleY(0.42);
+  }
+
+  .hero-orbit::after {
+    inset: 25%;
+    border-color: rgb(149 251 255 / 22%);
+    transform: rotate(28deg) scaleY(0.58);
+  }
+
+  .orbit {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(-18deg) scaleY(0.42);
+  }
+
+  .orbit--outer {
+    width: 86%;
+    aspect-ratio: 1;
+  }
+
+  .orbit--middle {
+    width: 60%;
+    aspect-ratio: 1;
+    border-color: var(--color-accent-strong);
+    transform: translate(-50%, -50%) rotate(24deg) scaleY(0.55);
+  }
+
+  .orbit--inner {
+    width: 34%;
+    aspect-ratio: 1;
+    border-style: dashed;
+    transform: translate(-50%, -50%) rotate(-32deg) scaleY(0.75);
+  }
+
+  .star {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 4.2rem;
+    height: 4.2rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--color-accent) 45%, var(--color-accent-strong));
+    box-shadow:
+      0 0 36px rgb(149 251 255 / 65%),
+      0 0 90px rgb(92 225 230 / 28%);
+    transform: translate(-50%, -50%);
+  }
+
+  .orbit-node {
+    position: absolute;
+    width: 0.7rem;
+    height: 0.7rem;
+    border: 1px solid var(--color-amber);
+    border-radius: 50%;
+    background: var(--color-canvas);
+    box-shadow: 0 0 18px rgb(255 183 122 / 45%);
+  }
+
+  .orbit-node--one {
+    inset: 18% auto auto 70%;
+  }
+
+  .orbit-node--two {
+    inset: 68% auto auto 17%;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-color: var(--color-accent);
+  }
+
+  .orbit-node--three {
+    inset: 76% auto auto 68%;
+    width: 0.42rem;
+    height: 0.42rem;
+    border-color: var(--color-text-muted);
+  }
+
+  .scan-line {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 120%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(149 251 255 / 35%), transparent);
+    transform: translate(-50%, -50%) rotate(-18deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .orbit--outer {
+      animation: drift 28s linear infinite;
+    }
+
+    .orbit--middle {
+      animation: drift-reverse 18s linear infinite;
+    }
+
+    .orbit-node--one {
+      animation: pulse 4s ease-in-out infinite;
+    }
+  }
+
+  @keyframes drift {
+    to {
+      transform: translate(-50%, -50%) rotate(342deg) scaleY(0.42);
+    }
+  }
+
+  @keyframes drift-reverse {
+    to {
+      transform: translate(-50%, -50%) rotate(-336deg) scaleY(0.55);
+    }
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.45;
+      transform: scale(0.8);
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .hero-orbit {
+      width: min(20rem, 74vw);
+    }
+  }
+</style>

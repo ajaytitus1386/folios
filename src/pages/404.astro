@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ButtonLink from "../components/ButtonLink.astro";
+---
+
+<BaseLayout
+  title="Signal lost"
+  description="The requested page could not be found."
+>
+  <section class="not-found">
+    <div class="container">
+      <p class="eyebrow">Error / 404</p>
+      <h1>Signal lost.</h1>
+      <p class="muted">
+        The requested route does not exist. It may have moved, or the transmission
+        was never published.
+      </p>
+      <div class="actions">
+        <ButtonLink href="/">Return home</ButtonLink>
+        <ButtonLink href="/projects/" variant="secondary">Browse projects</ButtonLink>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: grid;
+    min-height: 60vh;
+    align-items: center;
+    padding-block: var(--space-16);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(3.5rem, 12vw, 8rem);
+    letter-spacing: -0.08em;
+    line-height: 0.9;
+  }
+
+  .muted {
+    max-width: 46ch;
+    margin: var(--space-5) 0 0;
+    font-size: 1.05rem;
+  }
+
+  .actions {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    margin-block-start: var(--space-8);
+  }
+</style>

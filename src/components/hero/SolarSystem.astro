@@ -1,0 +1,217 @@
+---
+import { heroBodies } from "../../data/hero";
+---
+
+<nav class="solar-system" aria-label="Explore the portfolio">
+  <div class="solar-system__ornament" aria-hidden="true">
+    <span class="solar-ring solar-ring--one"></span>
+    <span class="solar-ring solar-ring--two"></span>
+    <span class="solar-ring solar-ring--three"></span>
+    <span class="solar-core"></span>
+  </div>
+
+  {
+    heroBodies.map((body) => (
+      <a
+        class:list={["solar-body", `solar-body--${body.kind}`, `solar-body--${body.size}`]}
+        href={body.href}
+        style={`--x: ${body.x}; --y: ${body.y}; --depth: ${body.depth};`}
+        aria-label={`${body.label}: ${body.description}`}
+      >
+        <span class="solar-body__disc" aria-hidden="true"></span>
+        <span class="solar-body__label">
+          <span class="solar-body__kicker">{body.kind}</span>
+          {body.label}
+        </span>
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .solar-system {
+    position: relative;
+    width: min(36rem, 88vw);
+    aspect-ratio: 1;
+    margin-inline: auto;
+    isolation: isolate;
+  }
+
+  .solar-system__ornament {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 50%, rgb(149 251 255 / 12%), transparent 34%);
+  }
+
+  .solar-ring {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(-16deg) scaleY(0.42);
+  }
+
+  .solar-ring--one {
+    width: 86%;
+    aspect-ratio: 1;
+  }
+
+  .solar-ring--two {
+    width: 62%;
+    aspect-ratio: 1;
+    border-color: var(--color-accent-strong);
+    transform: translate(-50%, -50%) rotate(24deg) scaleY(0.55);
+  }
+
+  .solar-ring--three {
+    width: 38%;
+    aspect-ratio: 1;
+    border-style: dashed;
+    transform: translate(-50%, -50%) rotate(-32deg) scaleY(0.75);
+  }
+
+  .solar-core {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--color-accent) 45%, var(--color-accent-strong));
+    box-shadow: 0 0 34px rgb(149 251 255 / 60%);
+    transform: translate(-50%, -50%);
+  }
+
+  .solar-body {
+    position: absolute;
+    inset-block-start: var(--y);
+    inset-inline-start: var(--x);
+    display: grid;
+    justify-items: center;
+    gap: var(--space-2);
+    min-width: 6.5rem;
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    text-align: center;
+    text-decoration: none;
+    transform: translate(-50%, -50%) scale(calc(1 - var(--depth) * 0.16));
+    z-index: calc(10 - var(--depth) * 8);
+    transition:
+      transform var(--duration-base) var(--ease-standard),
+      background var(--duration-base) var(--ease-standard);
+  }
+
+  .solar-body:hover {
+    background: rgb(28 32 37 / 88%);
+    transform: translate(-50%, -50%) scale(calc(1 - var(--depth) * 0.16 + 0.06));
+  }
+
+  .solar-body__disc {
+    display: block;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 35% 30%, rgb(255 255 255 / 65%), transparent 28%),
+      var(--color-accent-strong);
+    box-shadow: 0 0 22px rgb(149 251 255 / 25%);
+  }
+
+  .solar-body--star .solar-body__disc {
+    width: 3.4rem;
+    height: 3.4rem;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--color-accent) 45%, var(--color-accent-strong));
+  }
+
+  .solar-body--moon .solar-body__disc {
+    width: 1.4rem;
+    height: 1.4rem;
+    border-color: var(--color-text-muted);
+    background: var(--color-surface-high);
+    box-shadow: none;
+  }
+
+  .solar-body--probe .solar-body__disc {
+    width: 1rem;
+    height: 1rem;
+    border-color: var(--color-amber);
+    background: var(--color-amber);
+    box-shadow: 0 0 18px rgb(255 183 122 / 35%);
+  }
+
+  .solar-body__label {
+    display: grid;
+    gap: 0.05rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .solar-body__kicker {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .solar-body:focus-visible {
+    background: var(--color-surface);
+  }
+
+  @media (max-width: 48rem) {
+    .solar-system {
+      width: 100%;
+      aspect-ratio: auto;
+    }
+
+    .solar-system__ornament {
+      display: none;
+    }
+
+    .solar-system {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+
+    .solar-body {
+      position: static;
+      min-width: 0;
+      padding: var(--space-4) var(--space-2);
+      border: 1px solid var(--color-border);
+      background: rgb(28 32 37 / 60%);
+      transform: none;
+    }
+
+    .solar-body:hover {
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .solar-ring--one {
+      animation: solar-drift 30s linear infinite;
+    }
+
+    .solar-ring--two {
+      animation: solar-drift-reverse 20s linear infinite;
+    }
+  }
+
+  @keyframes solar-drift {
+    to {
+      transform: translate(-50%, -50%) rotate(344deg) scaleY(0.42);
+    }
+  }
+
+  @keyframes solar-drift-reverse {
+    to {
+      transform: translate(-50%, -50%) rotate(-336deg) scaleY(0.55);
+    }
+  }
+</style>

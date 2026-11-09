@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import ProjectGrid from "../../components/ProjectGrid.astro";
+import { getVisibleProjects } from "../../lib/content";
+
+const projects = await getVisibleProjects();
+---
+
+<BaseLayout
+  title="Projects"
+  description="Selected projects, case studies, and experiments."
+>
+  <section class="page-header">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Archive / Projects"
+        title="Selected work."
+        description="Case studies are stored as local MDX. Drafts are visible only while running the development server."
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {projects.length > 0 ? (
+        <ProjectGrid projects={projects} />
+      ) : (
+        <p class="empty-state">
+          No published projects yet. Add an MDX file in{" "}
+          <code>src/content/projects/</code> and set <code>draft: false</code>.
+        </p>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    padding-block: clamp(3rem, 8vw, 6rem) 0;
+  }
+
+  .empty-state {
+    max-width: 60ch;
+    padding: var(--space-6);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+  }
+
+  .empty-state code {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+  }
+</style>

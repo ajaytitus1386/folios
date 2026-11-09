@@ -1,0 +1,397 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ButtonLink from "../components/ButtonLink.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import ProjectGrid from "../components/ProjectGrid.astro";
+import PostList from "../components/PostList.astro";
+import HeroOrbit from "../components/hero/HeroOrbit.astro";
+import SolarSystem from "../components/hero/SolarSystem.astro";
+import { site, features } from "../data/site";
+import { experience } from "../data/experience";
+import { getFeaturedProjects, getVisiblePosts } from "../lib/content";
+
+const projects = await getFeaturedProjects();
+const posts = (await getVisiblePosts()).slice(0, 3);
+---
+
+<BaseLayout>
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Portfolio / {site.name}</p>
+        <h1>{site.tagline}</h1>
+        <p class="hero-intro">{site.intro}</p>
+
+        <div class="hero-actions">
+          <ButtonLink href="/projects/">View projects</ButtonLink>
+          <ButtonLink href="/posts/" variant="secondary">Read writing</ButtonLink>
+        </div>
+
+        <dl class="hero-facts">
+          <div>
+            <dt>Focus</dt>
+            <dd>Web systems and interfaces</dd>
+          </div>
+          <div>
+            <dt>Mode</dt>
+            <dd>Static, local-first</dd>
+          </div>
+          <div>
+            <dt>Signal</dt>
+            <dd>Open to conversation</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-visual">
+        {features.solarSystem ? <SolarSystem /> : <HeroOrbit />}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <SectionHeading
+        eyebrow="01 / About"
+        title="Quiet systems, considered details."
+      />
+      <div class="about-copy">
+        <p>{site.about}</p>
+        <p class="muted">
+          This site is intentionally small: local content, no CMS, no required
+          runtime service. The work should be the loudest part.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="container">
+      <SectionHeading
+        eyebrow="02 / Experience"
+        title="A working history."
+        description="Add verified roles and outcomes in src/data/experience.ts. Nothing is inferred from the old portfolio."
+      />
+
+      {experience.length > 0 ? (
+        <ol class="experience-list">
+          {experience.map((entry) => (
+            <li>
+              <div class="experience-meta">
+                <span>{entry.start} — {entry.end ?? "Present"}</span>
+              </div>
+              <div>
+                <h3>{entry.role}</h3>
+                <p class="experience-org">{entry.organization}</p>
+                <p>{entry.summary}</p>
+                {entry.highlights && (
+                  <ul>
+                    {entry.highlights.map((highlight) => (
+                      <li>{highlight}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p class="empty-state">
+          No experience entries yet. Add verified roles in{" "}
+          <code>src/data/experience.ts</code>.
+        </p>
+      )}
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-row">
+        <SectionHeading
+          eyebrow="03 / Projects"
+          title="Selected work."
+          description="Case studies are written in local MDX. Featured projects appear here; all projects live in the archive."
+        />
+        <ButtonLink href="/projects/" variant="ghost">All projects →</ButtonLink>
+      </div>
+
+      {projects.length > 0 ? (
+        <ProjectGrid projects={projects} />
+      ) : (
+        <p class="empty-state">
+          No published projects yet. Add an MDX file in{" "}
+          <code>src/content/projects/</code> and set <code>draft: false</code>.
+        </p>
+      )}
+    </div>
+  </section>
+
+  <section class="section" id="writing">
+    <div class="container">
+      <div class="section-row">
+        <SectionHeading
+          eyebrow="04 / Writing"
+          title="Field notes."
+          description="Occasional notes on interfaces, systems, and the work behind them."
+        />
+        <ButtonLink href="/posts/" variant="ghost">All writing →</ButtonLink>
+      </div>
+
+      {posts.length > 0 ? (
+        <PostList posts={posts} />
+      ) : (
+        <p class="empty-state">
+          No published posts yet. Add an MDX file in{" "}
+          <code>src/content/posts/</code> and set <code>draft: false</code>.
+        </p>
+      )}
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="container contact-grid">
+      <div>
+        <SectionHeading
+          eyebrow="05 / Contact"
+          title="Send a signal."
+          description="For project questions, collaboration, or a simple hello, use email. No form backend required."
+        />
+        <a class="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+
+      <nav class="contact-links" aria-label="Profiles">
+        {site.social.map((link) => (
+          <a href={link.href} target="_blank" rel="noreferrer">
+            {link.label} <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(3rem, 9vw, 7rem);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .hero-copy h1 {
+    max-width: 12ch;
+    margin: 0;
+    font-size: clamp(3rem, 8vw, 6.4rem);
+    letter-spacing: -0.075em;
+    line-height: 0.9;
+    text-wrap: balance;
+  }
+
+  .hero-intro {
+    max-width: 42ch;
+    margin: var(--space-6) 0 0;
+    color: var(--color-text-muted);
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    text-wrap: pretty;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    margin-block-start: var(--space-8);
+  }
+
+  .hero-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin: var(--space-10) 0 0;
+    padding-block-start: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .hero-facts dt {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hero-facts dd {
+    margin: var(--space-2) 0 0;
+    color: var(--color-text);
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+
+  .hero-visual {
+    position: relative;
+  }
+
+  .about-grid,
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .about-copy {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 58ch;
+    font-size: 1.05rem;
+  }
+
+  .about-copy p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  .section-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+  }
+
+  .section-row :global(.section-heading) {
+    margin-block-end: var(--space-8);
+  }
+
+  .experience-list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .experience-list > li {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: var(--space-8);
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .experience-meta {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+  }
+
+  .experience-list h3 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .experience-org {
+    margin: var(--space-1) 0 var(--space-3);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .experience-list p:not(.experience-org) {
+    max-width: 62ch;
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .experience-list ul {
+    color: var(--color-text-muted);
+  }
+
+  .empty-state {
+    max-width: 60ch;
+    padding: var(--space-6);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-md);
+    background: rgb(28 32 37 / 45%);
+    color: var(--color-text-muted);
+  }
+
+  .empty-state code {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+
+  .contact {
+    background: linear-gradient(180deg, transparent, rgb(10 14 20 / 55%));
+  }
+
+  .contact-email {
+    display: inline-block;
+    margin-block-start: var(--space-2);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    text-decoration: none;
+  }
+
+  .contact-email:hover {
+    color: var(--color-accent-strong);
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .contact-links a {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    border-bottom: 1px solid var(--color-border-soft);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-decoration: none;
+  }
+
+  .contact-links a:last-child {
+    border-bottom: 0;
+  }
+
+  .contact-links a:hover {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 60rem) {
+    .hero-grid,
+    .about-grid,
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+      order: -1;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .hero-facts {
+      grid-template-columns: 1fr;
+    }
+
+    .experience-list > li {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+  }
+</style>

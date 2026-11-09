@@ -1,0 +1,75 @@
+---
+import { site } from "../data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <p class="footer-name">{site.name}</p>
+      <p class="footer-note">
+        <span class="mono">© {year}</span> · Built with Astro and local content.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      {
+        site.social.map((link) => (
+          <a href={link.href} rel="noreferrer" target="_blank">
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-border-soft);
+    background: var(--color-canvas-deep);
+  }
+
+  .footer-inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+    padding-block: var(--space-8);
+  }
+
+  .footer-name {
+    margin: 0;
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .footer-note {
+    margin: var(--space-1) 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  .footer-links a {
+    min-height: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover {
+    color: var(--color-accent);
+  }
+</style>
