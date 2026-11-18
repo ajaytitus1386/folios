@@ -7,6 +7,7 @@ Status: implemented and enabled on 2026-11-18. Visual tuning remains open.
 - **About is the central star.** Experience, Projects, Writing, and Contact orbit outward in that order.
 - Orbit lines are **static SVG ellipses**, each rotated by its own tilt angle.
 - Bodies move with **CSS `offset-path` + `offset-distance`** inside rotated orbit planes. There is no canvas, WebGL, animation library, or client JavaScript.
+- Directional lighting uses a rotating `.solar-body__shade` overlay. The shade angle is computed from the orbit phase and ellipse radii, so the dark side tracks the outward direction rather than a fixed light source.
 - The four orbit radii intentionally grow: `12%`, `19%`, `27%`, `40%` of the hero container. The gaps are `7`, `8`, and `13` percentage points, so the outer gap is visibly larger.
 - Each body has its own palette-derived material color and surface treatment.
 - Experience is a binary pair: two probe-sized copper nodes connected by a faint cyan tether. The pair spins locally while its center follows the solar orbit as one link.
@@ -46,7 +47,10 @@ Status: implemented and enabled on 2026-11-18. Visual tuning remains open.
 | Binary pair | `binary: true` in `src/data/hero.ts`; `.binary` rules in `SolarSystem.astro` | Experience renders two probe-sized nodes and a cyan tether. |
 | Binary node size / separation | `.binary__node`, `.binary__node--a/--b` | Node size is `0.95rem × --solar-scale`; center separation is `±1.1rem × --solar-scale`. |
 | Binary tether | `.binary__tether` | Width, height, gradients, opacity, and glow. |
-| Binary spin | `.binary` animation and `binary-spin` keyframes | Current cycle is `10s`; paused on hover/focus and disabled for reduced motion. |
+| Binary spin | `.binary` animation and `binary-spin` keyframes | Current cycle is `20s`; paused on hover/focus and disabled for reduced motion. |
+| Directional shade | `.solar-body__shade` and `--shadow-angle` | Rotating highlight/terminator overlay. The exact angle comes from `--orbit-angle`, `rx`, `ry`, and tilt. |
+| Orbit angle driver | `@property --orbit-angle` and `orbit-angle` keyframes | Registered custom property animated in sync with `solar-orbit`. Also supplies the static reduced-motion angle via `--start-angle`. |
+| Binary shade | `.binary__node::after` | Both nodes share one `--shadow-angle` from the Experience body; the local binary spin is subtracted with `--binary-angle`. |
 | Label copy | `label` and `description` in `src/data/hero.ts` | `description` becomes the accessible label suffix. |
 | Label appearance | `.solar-label__content` in `SolarSystem.astro` | Position, size, background, kicker, and transition. |
 | Label stacking | `.solar-labels` z-index above `.solar-bodies` | Keeps every name tag above the furthest planet. |
@@ -81,7 +85,9 @@ Example: `delay: -20s` with `duration: 58s` is roughly `34%`.
 
 - No JavaScript is added to the homepage.
 - No canvas, WebGL, Three.js, or animation library.
-- Animation is limited to CSS `offset-distance` on four bodies and their four matching label anchors.
+- Animation uses CSS transforms, `offset-distance`, and one registered `--orbit-angle` per orbiting body. There is no animated `box-shadow`.
+- The shade overlay only rotates a static gradient; the `box-shadow` remains an outer glow.
+- Four bodies and four label anchors move; the binary pair adds one local spin.
 - The orbit SVG and glow are static.
 - No preloader is needed at the current implementation size.
 - Fonts are already preloaded separately; see `src/styles/fonts.css` and `BaseLayout.astro`.

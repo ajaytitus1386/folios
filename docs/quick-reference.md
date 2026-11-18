@@ -248,7 +248,7 @@ Dynamic content routes live in `src/pages/projects/[...id].astro` and `src/pages
 
 About is the central star; Experience, Projects, Writing, and Contact orbit outward. Orbit lines are static SVG, bodies move with CSS motion paths, and there is no client JavaScript. Edit positions, speeds, phases, labels, and links in `src/data/hero.ts`.
 
-Each body has a palette-derived material color and surface treatment. Experience is a binary pair: two probe-sized copper nodes connected by a faint cyan tether, spinning locally while its center follows the solar orbit. Orbits use individual tilt angles, including near-vertical planes. The component pauses the body and binary spin on hover/focus, shows only one name tag in a top layer above all bodies, uses a labeled grid on touch/small screens, and switches to static positions for reduced motion.
+Each body has a palette-derived material color and surface treatment. Directional shading rotates with the orbit so the dark side faces outward; the binary nodes share one shade calculation. Experience is a binary pair: two probe-sized copper nodes connected by a faint cyan tether, spinning locally while its center follows the solar orbit. Orbits use individual tilt angles, including near-vertical planes. The component pauses the body and binary spin on hover/focus, shows only one name tag in a top layer above all bodies, uses a labeled grid on touch/small screens, and switches to static positions for reduced motion.
 
 Use `--solar-scale` in `src/styles/tokens.css` to resize the complete system. For individual changes, edit orbit `rx`/`ry`/`tilt` in `src/data/hero.ts` or a body’s disc rule in `SolarSystem.astro`. See [hero solar system](hero-solar-system.md) for the tweak points and acceptance checks.
 

@@ -3,6 +3,9 @@ import { heroBodies } from "../../data/hero";
 
 const coreBody = heroBodies.find((body) => !body.orbit);
 const orbitedBodies = heroBodies.filter((body) => body.orbit);
+
+const startAngle = (start: string) =>
+  `${Number.parseFloat(start) * 3.6}deg`;
 ---
 
 <nav class="solar-system" aria-label="Explore the portfolio">
@@ -67,7 +70,7 @@ const orbitedBodies = heroBodies.filter((body) => body.orbit);
               "solar-body--orbit",
             ]}
             href={body.href}
-            style={`--rx:${body.orbit!.rx}%; --ry:${body.orbit!.ry}%; --duration:${body.orbit!.duration}; --delay:${body.orbit!.delay}; --start:${body.orbit!.start};`}
+            style={`--rx:${body.orbit!.rx}%; --ry:${body.orbit!.ry}%; --duration:${body.orbit!.duration}; --delay:${body.orbit!.delay}; --start:${body.orbit!.start}; --start-angle:${startAngle(body.orbit!.start)}; --shade-rx:${body.orbit!.rx}; --shade-ry:${body.orbit!.ry};`}
             aria-label={`${body.label}: ${body.description}`}
           >
             {
@@ -78,7 +81,9 @@ const orbitedBodies = heroBodies.filter((body) => body.orbit);
                   <span class="binary__node binary__node--b"></span>
                 </span>
               ) : (
-                <span class="solar-body__disc" aria-hidden="true"></span>
+                <span class="solar-body__disc" aria-hidden="true">
+                  <span class="solar-body__shade"></span>
+                </span>
               )
             }
             <span class="solar-body__fallback-label" aria-hidden="true">
@@ -102,7 +107,6 @@ const orbitedBodies = heroBodies.filter((body) => body.orbit);
           ]}
         >
           <span class="solar-label__content">
-            <span class="solar-label__kicker">{coreBody.kind}</span>
             <span>{coreBody.label}</span>
           </span>
         </span>
@@ -124,7 +128,6 @@ const orbitedBodies = heroBodies.filter((body) => body.orbit);
             style={`--rx:${body.orbit!.rx}%; --ry:${body.orbit!.ry}%; --duration:${body.orbit!.duration}; --delay:${body.orbit!.delay}; --start:${body.orbit!.start};`}
           >
             <span class="solar-label__content">
-              <span class="solar-label__kicker">{body.kind}</span>
               <span>{body.label}</span>
             </span>
           </span>
@@ -135,6 +138,18 @@ const orbitedBodies = heroBodies.filter((body) => body.orbit);
 </nav>
 
 <style>
+  @property --orbit-angle {
+    syntax: "<angle>";
+    inherits: true;
+    initial-value: 0deg;
+  }
+
+  @property --binary-angle {
+    syntax: "<angle>";
+    inherits: true;
+    initial-value: 0deg;
+  }
+
   .solar-system {
     position: relative;
     width: min(calc(36rem * var(--solar-scale)), 88vw);
@@ -223,6 +238,17 @@ const orbitedBodies = heroBodies.filter((body) => body.orbit);
     transform: translate(-50%, -50%);
   }
 
+  .solar-body--orbit {
+    --orbit-angle: var(--start-angle, 0deg);
+    --shadow-angle: calc(
+      var(--tilt) +
+        atan2(
+          sin(var(--orbit-angle)) * var(--shade-ry),
+          cos(var(--orbit-angle)) * var(--shade-rx)
+        )
+    );
+  }
+
   .solar-body__disc {
     position: relative;
     display: block;
@@ -231,25 +257,37 @@ const orbitedBodies = heroBodies.filter((body) => body.orbit);
     overflow: hidden;
     border: 1px solid color-mix(in srgb, var(--body-color) 72%, transparent);
     border-radius: 50%;
-    background:
-      radial-gradient(
-        circle at 30% 24%,
-        rgb(255 255 255 / 88%) 0 5%,
-        transparent 6%
-      ),
-      radial-gradient(
-        circle at 34% 30%,
-        var(--body-hi) 0 3%,
-        var(--body-color) 42%,
-        var(--body-lo) 100%
-      );
-    box-shadow:
-      inset -4px -6px 10px rgb(0 0 0 / 55%),
-      inset 2px 2px 4px rgb(255 255 255 / 18%),
-      0 0 18px color-mix(in srgb, var(--body-color) 24%, transparent);
+    background: radial-gradient(
+      circle at 50% 50%,
+      var(--body-hi) 0 3%,
+      var(--body-color) 42%,
+      var(--body-lo) 100%
+    );
+    box-shadow: 0 0 18px
+      color-mix(in srgb, var(--body-color) 24%, transparent);
     transition:
       transform var(--duration-base) var(--ease-standard),
       box-shadow var(--duration-base) var(--ease-standard);
+  }
+
+  .solar-body__shade {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      radial-gradient(
+        circle at 26% 36%,
+        rgb(255 255 255 / 30%),
+        transparent 38%
+      ),
+      linear-gradient(
+        90deg,
+        transparent 38%,
+        rgb(0 0 0 / 55%) 100%
+      );
+    transform: rotate(var(--shadow-angle));
+    pointer-events: none;
+    z-index: 1;
   }
 
   .solar-body--about {
@@ -285,6 +323,18 @@ const orbitedBodies = heroBodies.filter((body) => body.orbit);
   .solar-body--about .solar-body__disc {
     width: calc(3.2rem * var(--solar-scale));
     height: calc(3.2rem * var(--solar-scale));
+    background:
+      radial-gradient(
+        circle at 30% 24%,
+        rgb(255 255 255 / 88%) 0 5%,
+        transparent 6%
+      ),
+      radial-gradient(
+        circle at 34% 30%,
+        var(--body-hi) 0 3%,
+        var(--body-color) 42%,
+        var(--body-lo) 100%
+      );
     box-shadow:
       inset -4px -6px 12px rgb(0 0 0 / 34%),
       inset 2px 2px 5px rgb(255 255 255 / 25%),
@@ -319,8 +369,6 @@ const orbitedBodies = heroBodies.filter((body) => body.orbit);
         #101316 100%
       );
     box-shadow:
-      inset -4px -6px 9px rgb(0 0 0 / 70%),
-      inset 2px 2px 4px rgb(255 255 255 / 10%),
       0 0 0 1px color-mix(in srgb, var(--body-writing) 28%, transparent),
       0 0 10px color-mix(in srgb, var(--body-writing) 16%, transparent);
   }
@@ -338,6 +386,8 @@ const orbitedBodies = heroBodies.filter((body) => body.orbit);
     flex: none;
     width: calc(4rem * var(--solar-scale));
     height: calc(4rem * var(--solar-scale));
+    --binary-angle: 0deg;
+    transform: rotate(var(--binary-angle));
     pointer-events: none;
     animation: binary-spin 20s linear infinite;
   }
@@ -400,26 +450,39 @@ const orbitedBodies = heroBodies.filter((body) => body.orbit);
     inset-inline-start: 50%;
     width: calc(0.95rem * var(--solar-scale));
     height: calc(0.95rem * var(--solar-scale));
+    overflow: hidden;
     border: 1px solid
       color-mix(in srgb, var(--body-experience) 72%, transparent);
     border-radius: 50%;
-    background:
-      radial-gradient(
-        circle at 30% 24%,
-        rgb(255 255 255 / 85%) 0 5%,
-        transparent 6%
-      ),
-      radial-gradient(
-        circle at 34% 30%,
-        var(--body-experience-hi) 0 3%,
-        var(--body-experience) 42%,
-        var(--body-experience-lo) 100%
-      );
-    box-shadow:
-      inset -2px -3px 5px rgb(0 0 0 / 55%),
-      0 0 10px color-mix(in srgb, var(--body-experience) 24%, transparent);
+    background: radial-gradient(
+      circle at 50% 50%,
+      var(--body-experience) 0 45%,
+      var(--body-experience-lo) 100%
+    );
+    box-shadow: 0 0 10px
+      color-mix(in srgb, var(--body-experience) 24%, transparent);
     transform: translate(-50%, -50%);
     z-index: 1;
+  }
+
+  .binary__node::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      radial-gradient(
+        circle at 26% 36%,
+        rgb(255 255 255 / 34%),
+        transparent 38%
+      ),
+      linear-gradient(
+        90deg,
+        transparent 38%,
+        rgb(0 0 0 / 55%) 100%
+      );
+    transform: rotate(calc(var(--shadow-angle) - var(--binary-angle)));
+    pointer-events: none;
   }
 
   .binary__node--a {
@@ -469,10 +532,8 @@ const orbitedBodies = heroBodies.filter((body) => body.orbit);
   .solar-body:hover .solar-body__disc,
   .solar-body:focus-visible .solar-body__disc {
     transform: scale(1.15);
-    box-shadow:
-      inset -4px -6px 10px rgb(0 0 0 / 50%),
-      inset 2px 2px 4px rgb(255 255 255 / 20%),
-      0 0 26px color-mix(in srgb, var(--body-color) 42%, transparent);
+    box-shadow: 0 0 26px
+      color-mix(in srgb, var(--body-color) 42%, transparent);
   }
 
   .solar-body--experience:hover .binary,
@@ -505,7 +566,7 @@ const orbitedBodies = heroBodies.filter((body) => body.orbit);
 
   .solar-label__content {
     position: absolute;
-    inset-block-start: calc(100% + 0.45rem * var(--solar-scale));
+    inset-block-start: calc(75% * var(--solar-scale));
     inset-inline-start: 50%;
     display: grid;
     gap: 0.08rem;
@@ -597,7 +658,13 @@ const orbitedBodies = heroBodies.filter((body) => body.orbit);
 
   @media (prefers-reduced-motion: no-preference) {
     @supports (offset-path: ellipse(1px 1px at 50% 50%)) {
-      .solar-body--orbit,
+      .solar-body--orbit {
+        animation:
+          solar-orbit var(--duration) linear infinite,
+          orbit-angle var(--duration) linear infinite;
+        animation-delay: var(--delay), var(--delay);
+      }
+
       .solar-label--orbit {
         animation: solar-orbit var(--duration) linear infinite;
         animation-delay: var(--delay);
@@ -619,9 +686,21 @@ const orbitedBodies = heroBodies.filter((body) => body.orbit);
     }
   }
 
-  @keyframes binary-spin {
+  @keyframes orbit-angle {
+    from {
+      --orbit-angle: 0deg;
+    }
     to {
-      transform: rotate(360deg);
+      --orbit-angle: 360deg;
+    }
+  }
+
+  @keyframes binary-spin {
+    from {
+      --binary-angle: 0deg;
+    }
+    to {
+      --binary-angle: 360deg;
     }
   }
 

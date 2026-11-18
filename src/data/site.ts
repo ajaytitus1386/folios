@@ -14,7 +14,7 @@ export const site = {
   description: "Selected projects, experiments, and writing by Ajay Titus.",
   tagline: "Hello there",
   intro:
-    "I'm Ajay Titus, a developer with 5+ years of software experience. I've worked on high-performance web apps and backend systems that have served thousands of live users.",
+    "I've worked on high-performance web apps and backend systems that have served thousands of live users. Occaisonally, I like to pen down my thoughts and create content.",
   about:
     "I care about clear interfaces, maintainable systems, and the small details that make software feel considered. This site collects selected projects and writing.",
   // Replace with the approved production origin. Keep astro.config.mjs in sync.

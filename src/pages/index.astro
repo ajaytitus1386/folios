@@ -22,13 +22,16 @@ const posts = (await getVisiblePosts()).slice(0, 3);
         <div class="typewriter">
           <h1>{site.tagline}</h1>
         </div>
-        <p class="hero-intro">{site.intro}</p>
+        <p class="hero-intro">
+          My name is <b>Ajay Titus</b>. {" "}
+          {site.intro}
+        </p>
 
 
         <dl class="hero-facts">
           <div>
             <dt>Experience</dt>
-            <dd>3 Roles across 5 years</dd>
+            <dd>5+ years</dd>
           </div>
           <div>
             <dt>Based In</dt>
@@ -376,12 +379,12 @@ const posts = (await getVisiblePosts()).slice(0, 3);
 
   .typewriter h1 {
     overflow: hidden; /* Ensures the content is not revealed until the animation */
-    border-right: .15em solid var(--color-amber); /* The typwriter cursor */
+    border-right: .10em solid var(--color-amber); /* The typwriter cursor */
     white-space: nowrap; /* Keeps the content on a single line */
     max-width: fit-content;
     animation: 
       typing 3.5s steps(40, end),
-      blink-caret .75s step-end infinite;
+      blink-caret 1s step-end infinite;
   }
 
   /* The typing effect */
