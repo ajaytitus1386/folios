@@ -16,6 +16,23 @@
   --color-border-soft: rgb(60 73 73 / 55%);
   --color-danger: #ffb4ab;
 
+  /* Solar body materials: palette-derived variants, one per destination. */
+  --body-about: #95fbff;
+  --body-about-hi: #f2ffff;
+  --body-about-lo: #0a6f73;
+  --body-experience: #d37b20;
+  --body-experience-hi: #ffd6a6;
+  --body-experience-lo: #4b2706;
+  --body-projects: #5ce1e6;
+  --body-projects-hi: #d8feff;
+  --body-projects-lo: #0a6266;
+  --body-writing: #c6d595;
+  --body-writing-hi: #f5ffd8;
+  --body-writing-lo: #47512b;
+  --body-contact: #ffb77a;
+  --body-contact-hi: #fff1df;
+  --body-contact-lo: #6b3309;
+
   --font-sans: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
 
@@ -47,6 +64,9 @@
   --measure: 68ch;
   --container: 1120px;
   --header-height: 4.5rem;
+
+  /* One-knob scale for the hero solar system (orbits, bodies, labels, hit areas). */
+  --solar-scale: 1.2;
 
   --z-header: 20;
   --z-radio: 30;

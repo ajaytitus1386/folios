@@ -28,6 +28,7 @@ Use `npm run build` before committing content or component changes.
 | Add site identity, nav, contact, feature flags | `src/data/site.ts` |
 | Add verified work history | `src/data/experience.ts` |
 | Configure the optional solar hero | `src/data/hero.ts` |
+| Change the whole solar-system scale | `--solar-scale` in `src/styles/tokens.css` |
 | Configure the optional radio stations | `src/data/radio.ts` |
 | Add global design tokens | `src/styles/tokens.css` |
 | Add base element styles | `src/styles/global.css` |
@@ -241,11 +242,15 @@ Dynamic content routes live in `src/pages/projects/[...id].astro` and `src/pages
 
 ## Optional features
 
-Both are off in `src/data/site.ts`.
+`features.solarSystem` is enabled; `features.radio` is still off in `src/data/site.ts`.
 
 ### Solar-system hero
 
-Set `features.solarSystem: true`, then edit `src/data/hero.ts`. The component renders four real links, a mobile 2x2 fallback, and reduced-motion behavior. Keep the links stable; do not animate click targets. See [implementation plan section 9](implementation-plan.md#9-proposed-feature-a-25d-solar-system-hero).
+About is the central star; Experience, Projects, Writing, and Contact orbit outward. Orbit lines are static SVG, bodies move with CSS motion paths, and there is no client JavaScript. Edit positions, speeds, phases, labels, and links in `src/data/hero.ts`.
+
+Each body has a palette-derived material color and surface treatment. Experience is a binary pair: two probe-sized copper nodes connected by a faint cyan tether, spinning locally while its center follows the solar orbit. Orbits use individual tilt angles, including near-vertical planes. The component pauses the body and binary spin on hover/focus, shows only one name tag in a top layer above all bodies, uses a labeled grid on touch/small screens, and switches to static positions for reduced motion.
+
+Use `--solar-scale` in `src/styles/tokens.css` to resize the complete system. For individual changes, edit orbit `rx`/`ry`/`tilt` in `src/data/hero.ts` or a body’s disc rule in `SolarSystem.astro`. See [hero solar system](hero-solar-system.md) for the tweak points and acceptance checks.
 
 ### Radio player
 

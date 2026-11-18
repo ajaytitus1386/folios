@@ -44,11 +44,12 @@ No delivery dates are assumed. This checklist separates the current planning fou
 
 ## 4. Proposed post-v1 features
 
-Both features remain disabled by default and require separate approval. See [implementation plan sections 9 and 10](implementation-plan.md#9-proposed-feature-a-25d-solar-system-hero) for data contracts, accessibility, privacy, and acceptance criteria.
+The solar hero is implemented and enabled; the radio remains disabled. See [hero solar system](hero-solar-system.md) and [implementation plan sections 9 and 10](implementation-plan.md#9-proposed-feature-a-25d-solar-system-hero).
 
-- [ ] Approve or reject the CSS/SVG 2.5D solar-system hero.
-- [ ] Confirm the four body labels and destinations; keep links stable, keyboard-accessible, and static without JS.
-- [ ] Implement the solar hero behind `features.solarSystem`, with mobile grid fallback and reduced-motion support.
+- [x] Approve the CSS/SVG 2.5D solar-system hero.
+- [x] Confirm the five body labels and destinations: About, Experience, Projects, Writing, Contact.
+- [x] Implement the solar hero behind `features.solarSystem`, with mobile grid fallback and reduced-motion support.
+- [ ] Tune orbit spacing, body phases, speeds, sizes, and label styling against the screenshot.
 - [ ] Approve or reject the radio player, including station curation and attribution.
 - [ ] Confirm Radio Browser API behavior, local fallback streams, and the third-party privacy notice.
 - [ ] Implement the radio player behind `features.radio`; no autoplay, no load-time requests, and a clear failure state.
@@ -60,7 +61,7 @@ Both features remain disabled by default and require separate approval. See [imp
 | --- | --- |
 | Approve framework and styling? | Astro + MDX + native CSS; no React or Tailwind by default. |
 | Adopt shadcn/ui? | Not by default. It needs React + Tailwind; use only for justified interactive islands. |
-| Solar-system hero? | Proposed post-v1 CSS/SVG feature; four stable links to About, Projects, Writing, Contact. |
+| Solar-system hero? | Implemented: About is central; Experience, Projects, Writing, and Contact orbit outward. Visual tuning pending. |
 | Radio player? | Proposed post-v1, user-initiated, Radio Browser API plus local fallbacks, no autoplay. |
 | Palette and corner rules disagree in export? | Prefer screenshot/frontmatter with restrained rounded panels; confirm before implementation. |
 | Contact form required? | Direct email/profile links for v1; submission would need a separate backend/service decision. |

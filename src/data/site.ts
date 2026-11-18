@@ -10,15 +10,15 @@ export interface SocialLink {
 
 export const site = {
   name: "Ajay Titus",
-  title: "Ajay Titus — Engineer and builder",
+  title: "Ajay Titus",
   description: "Selected projects, experiments, and writing by Ajay Titus.",
-  tagline: "Engineer, builder, and occasional writer.",
+  tagline: "Hello there",
   intro:
-    "I build thoughtful web software and write about the decisions behind it.",
+    "I'm Ajay Titus, a developer with 5+ years of software experience. I've worked on high-performance web apps and backend systems that have served thousands of live users.",
   about:
     "I care about clear interfaces, maintainable systems, and the small details that make software feel considered. This site collects selected projects and writing.",
   // Replace with the approved production origin. Keep astro.config.mjs in sync.
-  url: "https://example.com",
+  url: "https://ajaytitus.com",
   // Verify these contact details before publishing.
   email: "ajaytitus1386@gmail.com",
   social: [
@@ -37,7 +37,7 @@ export const site = {
   ] satisfies SocialLink[],
   nav: [
     { label: "Home", href: "/#top" },
-    { label: "About", href: "/#about" },
+    { label: "EXP", href: "/#experience" },
     { label: "Projects", href: "/projects/" },
     { label: "Writing", href: "/posts/" },
     { label: "Contact", href: "/#contact" },
@@ -45,8 +45,8 @@ export const site = {
 } as const;
 
 export const features = {
-  // Enable only after the static baseline is approved.
-  solarSystem: false,
+  // About is the central star; Experience, Projects, Writing, and Contact orbit.
+  solarSystem: true,
   // Requires curated stations and a privacy review before enabling.
   radio: false,
 } as const;

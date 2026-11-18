@@ -3,7 +3,7 @@
 - Status: draft for owner review
 - Date: 2026-11-08
 - Baseline: [PRD](PRD.md), [architecture](architecture.md), [content model](content-model.md), [deployment plan](deployment.md), and [ADR 0001](decisions/0001-static-local-first.md)
-- Current state: Phase 1 baseline implemented on 2026-11-09. Astro, MDX collections, typed publication helpers, routes, 404, RSS, sitemap, tokens, shared components, local Space Grotesk/JetBrains Mono variable fonts, and draft samples are in place. Phase 2 visual refinement, approved content, and deployment remain pending.
+- Current state: Phase 1 baseline implemented on 2026-11-09. Astro, MDX collections, typed publication helpers, routes, 404, RSS, sitemap, tokens, shared components, local Space Grotesk/JetBrains Mono variable fonts, and draft samples are in place. The CSS/SVG solar-system hero is implemented and enabled on 2026-11-18; visual tuning remains. Phase 2 visual refinement, approved content, and deployment remain pending.
 - Day-to-day map: [quick-reference.md](quick-reference.md)
 
 ## 1. Outcome
@@ -470,19 +470,22 @@ import Callout from "../../components/mdx/Callout.astro";
 
 If GitHub is selected, add a workflow that runs `npm ci`, `npm run check`, and `npm run build`. Let Pages perform deployment from `main`; do not add a second deployment mechanism unless it is deliberately chosen.
 
-## 9. Proposed feature A: 2.5D solar-system hero
+## 9. Implemented feature A: 2.5D solar-system hero
+
+Status: enabled. See [hero-solar-system.md](hero-solar-system.md) for the current tuning guide.
 
 ### 9.1 Intent
 
-Replace the static orbital hero with four clearly labeled solar bodies that link to real destinations. “2.5D” means layered depth, perspective, scale, and limited parallax using CSS/SVG, not WebGL or a 3D engine.
+Replace the static orbital hero with five clearly labeled solar bodies that link to real destinations. “2.5D” means layered depth, projected ellipses, and CSS/SVG motion, not WebGL or a 3D engine.
 
-Proposed mapping, editable in one file:
+Current mapping, editable in one file:
 
 | Body | Label | Destination |
 | --- | --- | --- |
 | Star | About | `/#about` |
-| Planet | Projects | `/projects/` |
-| Moon | Writing | `/posts/` |
+| Planet | Experience | `/#experience` |
+| Planet | Projects | `/#projects` |
+| Moon | Writing | `/#writing` |
 | Probe | Contact | `/#contact` |
 
 Each destination must already exist. Use real anchors, not JavaScript-only handlers.

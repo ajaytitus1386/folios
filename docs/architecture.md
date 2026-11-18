@@ -2,7 +2,7 @@
 
 ## Current state
 
-This is an independent Git repository with a runnable Astro application, planning documents, design-reference snapshots, authoring templates, and repository hygiene files. The static baseline builds successfully. The optional solar-system hero and radio player are present behind feature flags; no remote, CI workflow, or deployment has been created yet. See [quick-reference.md](quick-reference.md) for day-to-day edits and [implementation-plan.md](implementation-plan.md) for the phased sequence.
+This is an independent Git repository with a runnable Astro application, planning documents, design-reference snapshots, authoring templates, and repository hygiene files. The static baseline builds successfully. The solar-system hero is enabled; the radio player remains behind a feature flag. No remote, CI workflow, or deployment has been created yet. See [quick-reference.md](quick-reference.md) for day-to-day edits and [implementation-plan.md](implementation-plan.md) for the phased sequence.
 
 ## Current layout
 
@@ -22,6 +22,7 @@ folios/
     architecture.md
     content-model.md
     deployment.md
+    hero-solar-system.md
     implementation-plan.md
     migration.md
     quick-reference.md

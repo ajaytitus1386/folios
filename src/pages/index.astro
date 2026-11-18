@@ -18,29 +18,29 @@ const posts = (await getVisiblePosts()).slice(0, 3);
   <section class="hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Portfolio / {site.name}</p>
-        <h1>{site.tagline}</h1>
+        <p class="eyebrow">Software Engineer // Fulllstack Developer</p>
+        <div class="typewriter">
+          <h1>{site.tagline}</h1>
+        </div>
         <p class="hero-intro">{site.intro}</p>
 
-        <div class="hero-actions">
-          <ButtonLink href="/projects/">View projects</ButtonLink>
-          <ButtonLink href="/posts/" variant="secondary">Read writing</ButtonLink>
-        </div>
 
         <dl class="hero-facts">
           <div>
-            <dt>Focus</dt>
-            <dd>Web systems and interfaces</dd>
+            <dt>Experience</dt>
+            <dd>3 Roles across 5 years</dd>
           </div>
           <div>
-            <dt>Mode</dt>
-            <dd>Static, local-first</dd>
+            <dt>Based In</dt>
+            <dd>&#x1F1EE;&#x1F1F3;</dd>
           </div>
           <div>
-            <dt>Signal</dt>
-            <dd>Open to conversation</dd>
+            <dt>Status</dt>
+            <dd>Open to work</dd>
           </div>
         </dl>
+
+        Scroll to animate
       </div>
 
       <div class="hero-visual">
@@ -52,7 +52,7 @@ const posts = (await getVisiblePosts()).slice(0, 3);
   <section class="section" id="about">
     <div class="container about-grid">
       <SectionHeading
-        eyebrow="01 / About"
+        eyebrow="01 // About"
         title="Quiet systems, considered details."
       />
       <div class="about-copy">
@@ -68,7 +68,7 @@ const posts = (await getVisiblePosts()).slice(0, 3);
   <section class="section" id="experience">
     <div class="container">
       <SectionHeading
-        eyebrow="02 / Experience"
+        eyebrow="02 // Experience"
         title="A working history."
         description="Add verified roles and outcomes in src/data/experience.ts. Nothing is inferred from the old portfolio."
       />
@@ -108,7 +108,7 @@ const posts = (await getVisiblePosts()).slice(0, 3);
     <div class="container">
       <div class="section-row">
         <SectionHeading
-          eyebrow="03 / Projects"
+          eyebrow="03 // Projects"
           title="Selected work."
           description="Case studies are written in local MDX. Featured projects appear here; all projects live in the archive."
         />
@@ -152,7 +152,7 @@ const posts = (await getVisiblePosts()).slice(0, 3);
     <div class="container contact-grid">
       <div>
         <SectionHeading
-          eyebrow="05 / Contact"
+          eyebrow="05 // Contact"
           title="Send a signal."
           description="For project questions, collaboration, or a simple hello, use email. No form backend required."
         />
@@ -371,6 +371,32 @@ const posts = (await getVisiblePosts()).slice(0, 3);
   .contact-links a:hover {
     color: var(--color-accent);
   }
+
+  .hero-tagline {}
+
+  .typewriter h1 {
+    overflow: hidden; /* Ensures the content is not revealed until the animation */
+    border-right: .15em solid var(--color-amber); /* The typwriter cursor */
+    white-space: nowrap; /* Keeps the content on a single line */
+    max-width: fit-content;
+    animation: 
+      typing 3.5s steps(40, end),
+      blink-caret .75s step-end infinite;
+  }
+
+  /* The typing effect */
+  @keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+  }
+
+  /* The typewriter cursor effect */
+  @keyframes blink-caret {
+    /* padding ensure the caret does not chip into the text */
+    from, to { border-color: transparent; padding-right: 10px } 
+    50% { border-color: var(--color-amber); padding-right: 10px }
+  }
+
 
   @media (max-width: 60rem) {
     .hero-grid,

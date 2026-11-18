@@ -40,7 +40,7 @@ Success means the owner can add a project or post in Git, build without content 
 
 Contact submission backend, comments, newsletter, accounts, CMS, database, full-text search, complex filters, dark/light mode toggle, 3D/WebGL hero, live telemetry, always-on audio, animation libraries, automatic GitHub API fetching, analytics, and PWA/service-worker caching. Native details/summary and small progressive-enhancement scripts are acceptable when useful. A contact form requires a separate decision and is not silently implemented using a third party.
 
-Two post-v1 enhancements are proposed but not approved: a CSS/SVG 2.5D solar-system hero whose four bodies link to real sections/pages, and a user-initiated radio player using an open station API with local fallbacks. Both stay behind feature flags and must not block the static baseline. The radio feature introduces third-party runtime requests only after interaction and therefore requires an explicit privacy and availability review before it is enabled.
+Two post-v1 enhancements are proposed: an implemented CSS/SVG 2.5D solar-system hero whose five bodies link to real sections/pages, and a user-initiated radio player using an open station API with local fallbacks. Both stay behind feature flags and must not block the static baseline. The radio feature introduces third-party runtime requests only after interaction and therefore requires an explicit privacy and availability review before it is enabled.
 
 ## 4. Information architecture
 
