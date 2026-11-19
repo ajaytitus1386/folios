@@ -9,6 +9,7 @@ A static, independently maintainable rebuild of Ajay Titus's Portio portfolio, d
 ## Start here
 
 - [Quick reference](docs/quick-reference.md)
+- [Icon usage](docs/icons.md)
 - [Hero solar system tweak guide](docs/hero-solar-system.md)
 - [Product requirements](docs/PRD.md)
 - [Implementation plan](docs/implementation-plan.md)

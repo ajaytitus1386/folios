@@ -42,12 +42,16 @@ const posts = (await getVisiblePosts()).slice(0, 3);
             <dd>Open to work</dd>
           </div>
         </dl>
-
-        Scroll to animate
       </div>
 
       <div class="hero-visual">
         {features.solarSystem ? <SolarSystem /> : <HeroOrbit />}
+      </div>
+
+      <div class="hero-scroll-down">
+        <div class="scroll-down">
+          <!-- Scroll here -->
+        </div>
       </div>
     </div>
   </section>
@@ -176,13 +180,19 @@ const posts = (await getVisiblePosts()).slice(0, 3);
 <style>
   .hero {
     padding-block: clamp(3rem, 9vw, 7rem);
+    max-width: 100vw;
   }
 
   .hero-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr);
-    gap: clamp(2rem, 6vw, 5rem);
+    gap: 0 clamp(2rem, 6vw, 5rem);
     align-items: center;
+    width: 100%;
+  }
+
+  .hero-copy {
+    margin-left: auto;
   }
 
   .hero-copy h1 {
@@ -235,6 +245,89 @@ const posts = (await getVisiblePosts()).slice(0, 3);
 
   .hero-visual {
     position: relative;
+    overflow: hidden;
+  }
+
+  .hero-scroll-down {
+    grid-column: span 2;
+    place-items: center;
+    position: relative;
+  }
+
+  .scroll-down::before {
+    content: '';
+    position: absolute;
+    top: -82px;
+    left: 50%;
+    /* transform: translateX(-50%); */
+    margin-left: -1px;
+    width: 2px;
+    height: 90px;
+    background: var(--color-accent);
+    animation:
+      scroll-down-delay 3.5s,
+      elasticus 2s cubic-bezier(1,0,0,1) 3.5s infinite;
+  }
+
+  @keyframes scroll-down-delay {
+    from {
+      transform-origin: 0% 100%;
+      transform: scale(1,0);
+    }
+    to {
+      transform-origin: 0% 0%;
+      transform: scale(1,0);
+    }
+  }
+
+  @keyframes elasticus {
+    0% {
+      transform-origin: 0% 0%;
+      transform: scale(1,0);
+    }
+    50% {
+      transform-origin: 0% 0%;
+      transform: scale(1,1);
+    }
+    51% {
+      transform-origin: 0% 100%;
+      transform: scale(1,1);
+    }
+    100% {
+      transform-origin: 0% 100%;
+      transform: scale(1,0);
+    }
+  }
+
+  .scroll-down::after {
+    content: '';
+    display: block;
+    margin: 0;
+    padding: 0;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--color-accent);
+    border-right: 2px solid var(--color-accent);
+
+    -moz-transform: rotate(135deg);
+    -webkit-transform: rotate(135deg);
+    -o-transform: rotate(135deg);
+    -ms-transform: rotate(135deg);
+    transform: rotate(135deg);
+    clip-path: circle(0% at center);
+    animation: scroll-down-chevron-delay 2s ease-in-out 3.5s infinite forwards;
+  }
+
+  @keyframes scroll-down-chevron-delay {
+    from {
+      clip-path: circle(0% at center);
+    }
+    60% {
+      clip-path: circle(100% at center);
+    }
+    to {
+      clip-path: circle(0% at center)
+    }
   }
 
   .about-grid,
@@ -379,7 +472,7 @@ const posts = (await getVisiblePosts()).slice(0, 3);
 
   .typewriter h1 {
     overflow: hidden; /* Ensures the content is not revealed until the animation */
-    border-right: .10em solid var(--color-amber); /* The typwriter cursor */
+    
     white-space: nowrap; /* Keeps the content on a single line */
     max-width: fit-content;
     animation: 
@@ -389,7 +482,13 @@ const posts = (await getVisiblePosts()).slice(0, 3);
 
   /* The typing effect */
   @keyframes typing {
-    from { width: 0 }
+    from { 
+      width: 0;
+      border-right: .10em solid var(--color-amber); /* The typwriter cursor */
+    }
+    99% {
+      border-right: .10em solid var(--color-amber); /* The typwriter cursor */
+    }
     to { width: 100% }
   }
 

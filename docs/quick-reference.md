@@ -21,6 +21,7 @@ Use `npm run build` before committing content or component changes.
 | Add a reusable page component | `src/components/` |
 | Add a low-level UI primitive | `src/components/ui/` |
 | Add a component used inside MDX | `src/components/mdx/` |
+| Add a UI icon | `@lucide/astro`; see [icons](icons.md) |
 | Add the optional solar-system hero | `src/components/hero/` |
 | Add the optional radio player | `src/components/radio/` and `src/scripts/radio.ts` |
 | Add a page or route | `src/pages/` |
@@ -87,6 +88,21 @@ import Callout from "../../components/mdx/Callout.astro";
 ```
 
 No React integration is needed for `.astro` components.
+
+### Add an icon
+
+Use the installed `@lucide/astro` package:
+
+```astro
+---
+import { ChevronDown, ArrowUpRight } from "@lucide/astro";
+---
+
+<ChevronDown size={16} stroke-width={1.5} />
+<ArrowUpRight size={16} stroke-width={1.5} />
+```
+
+Icons inherit `currentColor`, are inline SVG, and are tree-shaken by named import. For icon-only controls, label the button or link, not the icon. Full instructions are in [icons.md](icons.md).
 
 ### shadcn and other component libraries
 
