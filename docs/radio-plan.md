@@ -7,7 +7,7 @@ Status: **planned, not implemented.** Agreed 2026-11-21. `features.radio` stays 
 - Ambient background music with a few themed tracks (lofi Outer Wilds) mixed in.
 - Audio starts only after a user click. The waveform animates to show playback.
 - At most 5 selections: a few distinct stations plus one or two themed loops.
-- Lives in the navbar (currently a `<div>Radio</div>` placeholder in `src/components/SiteHeader.astro`).
+- Lives in the navbar. `src/components/SiteHeader.astro` now renders the waveform mark in the header and reserves a `data-drawer-radio` slot in the mobile drawer; the player itself is still the disabled shell.
 
 ## Decision
 
@@ -46,7 +46,7 @@ Rejected:
 1. **Autoplay.** Call `audio.play()` only inside a click handler.
 2. **Waveform.** Drive CSS bars from real playback state (`playing`, `waiting`, `pause`, `error`). Do not attach `createMediaElementSource` to cross-origin streams: without CORS it mutes the audio, and Safari returns zeros for cross-origin streams.
 3. **Persistence.** The site has no `ClientRouter`, so a page navigation reloads and stops the audio. Fix: add `ClientRouter` and `transition:persist` on the header and audio element, then re-test every page script.
-4. **Header states.** The header becomes a floating pill at about 80% scroll depth. The radio dropdown must work in both states.
+4. **Header states.** The header becomes a floating pill after 400px of scroll. On desktop it docks near the bottom edge; below `64rem` it becomes a compact full-width dock with the brand, waveform, and menu button. The radio dropdown must work in both states. On small screens, the nav links and radio controls live in the drawer; the brand and waveform stay in the header.
 5. **Hosting.** Cloudflare Pages allows 25 MiB per file, as I recall (verify). Transcode loops to AAC or Opus at 96–128 kbps, about 1 MB per minute.
 6. **Privacy.** No audio request until the visitor presses play. Store only the station and volume in `localStorage`.
 
@@ -59,7 +59,7 @@ Rejected:
    - Drift: fetch the playlist on first select, shuffle, advance on `ended`, and show per-track credits.
    - Media Session metadata and controls.
 3. **Waveform.** CSS bars, animated only while truly playing, flat when paused, buffering or errored, and static under `prefers-reduced-motion`.
-4. **Navbar UI.** Replace the placeholder with a compact waveform button that expands into a 5-item dial. It needs keyboard support, an `aria-live` status, and sensible mobile behaviour. Use Lucide icons (see [icons](icons.md)).
+4. **Navbar UI.** Turn the header waveform mark into a compact button that expands into a 5-item dial on desktop and fills the reserved drawer slot on small screens. It needs keyboard support and an `aria-live` status. Use Lucide icons (see [icons](icons.md)).
 5. **Persistence.** Add `ClientRouter` in `BaseLayout.astro` and persist the radio across navigation. Then re-test the hero animations, hover and focus labels, scroll navigation and the radio script.
 6. **Assets.** Add the extracted and transcoded loops under `public/audio/` (or `src/assets`), with a credits entry for each.
 7. **Docs and checks.** Update this file, `quick-reference.md` and `README.md`. Run `npm run check` and `npm run build`. Test play, pause, station switch, error and mobile. Confirm the homepage makes no audio request before the first click.

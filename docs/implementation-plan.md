@@ -527,7 +527,7 @@ export const features = {
 - `SolarBody.astro` renders the body visual and its visible text label.
 - Position links with percentages or CSS custom properties from `heroBodies`; keep the hit targets stable.
 - Use an inline SVG for orbit rings and CSS `transform`/`perspective` for depth. Do not animate the link targets across the screen; moving click targets are a usability problem. Animate only decorative rings or a subtle background drift.
-- Make the container responsive with `aspect-ratio` and a max inline size. At narrow widths, switch to a 2x2 labeled grid and hide the decorative orbit layer.
+- Make the container responsive with `aspect-ratio` and a max inline size. Below `60rem`, use the solar system as a scaled, slightly blurred background behind the hero copy; mark its links inert and rely on the header drawer for navigation.
 - Add an optional pointer-parallax script only after the static version works. Disable it for touch and `prefers-reduced-motion`.
 - If the flag is off, render the simpler static hero illustration. Do not ship dead links or an empty interactive shell.
 

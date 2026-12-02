@@ -23,6 +23,7 @@ Use `npm run build` before committing content or component changes.
 | Add a component used inside MDX | `src/components/mdx/` |
 | Add a UI icon | `@lucide/astro`; see [icons](icons.md) |
 | Add the optional solar-system hero | `src/components/hero/` |
+| Change the header, drawer, or floating dock | `src/components/SiteHeader.astro` |
 | Build or restyle the experience timeline | `src/components/experience/ExperienceTimeline.astro` |
 | Add the optional radio player | `src/components/radio/` and `src/scripts/radio.ts` |
 | Add a page or route | `src/pages/` |
@@ -249,7 +250,7 @@ Keep the URL identical in `src/data/site.ts` and `astro.config.mjs`.
 | LinkedIn | `linkedin` | `teal` |
 | Dribbble | `dribbble` | `coral` |
 
-The matching classes live in `src/pages/index.astro` (`contact-link--bone`, `contact-link--teal`, `contact-link--coral`). Brand icons come from `SocialIcon.astro`. The footer intentionally filters `site.social` to GitHub only; update the filter in `src/components/SiteFooter.astro` if that changes.
+The matching classes live in `src/pages/index.astro` (`contact-link--bone`, `contact-link--teal`, `contact-link--coral`). Brand icons come from `SocialIcon.astro`. The drawer shows GitHub and LinkedIn icon links, while the footer intentionally filters `site.social` to GitHub only. Update the filters in `src/components/SiteHeader.astro` or `src/components/SiteFooter.astro` if that changes.
 
 `src/data/experience.ts` owns the work timeline: role, organization, location, dates, summary, expandable highlights, and stack chips. Keep entries newest-first and omit education, which lives in `src/data/about.ts`. Add only facts you can support; the current summaries and metrics are drafted from the design reference and still need owner verification.
 
@@ -310,6 +311,19 @@ To add another token-backed accent, add its name to the `accent` enum in `src/co
 
 Dynamic content routes live in `src/pages/projects/[...id].astro` and `src/pages/content/[...id].astro`. They generate pages from the content collections; do not create a file per route.
 
+## Header and drawer
+
+`src/components/SiteHeader.astro` owns the brand, desktop navigation, radio waveform mark, mobile menu button, and the `<dialog>` drawer.
+
+- Above `64rem`, the five nav links sit inline in the header.
+- At or below `64rem`, the links move into the drawer. The brand, waveform, and menu button stay in the header.
+- The drawer has no visible title; its accessible name is `Menu`. It contains the mono nav links, the email address, and GitHub/LinkedIn icon links at the bottom.
+- The drawer is a native modal `<dialog>`: focus moves to the close button, Escape and backdrop clicks close it, and the page scroll is locked while it is open.
+- After 400px of scroll the header floats. On desktop it docks near the bottom edge; on small screens it becomes a compact full-width dock. The mobile dock reserves safe-area space at the bottom.
+- The radio waveform is a status mark. It will become the compact player control when `features.radio` ships; the drawer already has a conditional radio slot (`data-drawer-radio`).
+
+To change the breakpoint, update the `64rem` media queries and the mobile `changeHeaderMobile` keyframes in `SiteHeader.astro`. Keep the drawer toggle's `aria-controls` pointed at `#site-drawer`.
+
 ## Publication rules
 
 - `draft: true` is the safe default.
@@ -325,9 +339,13 @@ Dynamic content routes live in `src/pages/projects/[...id].astro` and `src/pages
 
 ### Solar-system hero
 
-About is the central star; Experience, Projects, Content, and Contact orbit outward. Orbit lines are static SVG, bodies move with CSS motion paths, and there is no client JavaScript. Edit positions, speeds, phases, labels, and links in `src/data/hero.ts`.
+About is the central star; Experience, Projects, Content, and Contact orbit outward. Orbit lines are static SVG and bodies move with CSS motion paths. Edit positions, speeds, phases, labels, and links in `src/data/hero.ts`.
 
-Each body has a palette-derived material color and surface treatment. Directional shading rotates with the orbit so the dark side faces outward; the binary nodes share one shade calculation. Experience is a binary pair: two probe-sized copper nodes connected by a faint cyan tether, spinning locally while its center follows the solar orbit. Orbits use individual tilt angles, including near-vertical planes. The component pauses the body and binary spin on hover/focus, shows only one name tag in a top layer above all bodies, uses a labeled grid on touch/small screens, and switches to static positions for reduced motion.
+Each body has a palette-derived material color and surface treatment. Directional shading rotates with the orbit so the dark side faces outward; the binary nodes share one shade calculation. Experience is a binary pair: two probe-sized copper nodes connected by a faint cyan tether, spinning locally while its center follows the solar orbit. Orbits use individual tilt angles, including near-vertical planes. The component pauses the body and binary spin on hover/focus, shows only one name tag in a top layer above all bodies, and switches to static positions for reduced motion.
+
+Orbit planes also depth-sort against the central star. Bodies on the lower half of the tilted orbit render above the sun; bodies on the upper half render behind it. The plane z-index is calculated from the same orbit angle, with the plain orbit-order z-index kept as a fallback.
+
+Below `60rem`, the solar system is centered behind the hero copy as a scaled-up, slightly blurred background. It is inert and removed from the tab order there; the header drawer is the labeled navigation path. The foreground copy and the scroll cue sit above it.
 
 Use `--solar-scale` in `src/styles/tokens.css` to resize the complete system. For individual changes, edit orbit `rx`/`ry`/`tilt` in `src/data/hero.ts` or a body’s disc rule in `SolarSystem.astro`. See [hero solar system](hero-solar-system.md) for the tweak points and acceptance checks.
 

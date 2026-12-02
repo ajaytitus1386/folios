@@ -48,7 +48,7 @@ The solar hero is implemented and enabled; the radio remains disabled. See [hero
 
 - [x] Approve the CSS/SVG 2.5D solar-system hero.
 - [x] Confirm the five body labels and destinations: About, Experience, Projects, Content, Contact.
-- [x] Implement the solar hero behind `features.solarSystem`, with mobile grid fallback and reduced-motion support.
+- [x] Implement the solar hero behind `features.solarSystem`, with a compact blurred-background hero, header drawer navigation, and reduced-motion support.
 - [ ] Tune orbit spacing, body phases, speeds, sizes, and label styling against the screenshot.
 - [ ] Approve or reject the radio player, including station curation and attribution.
 - [ ] Confirm Radio Browser API behavior, local fallback streams, and the third-party privacy notice.
