@@ -186,6 +186,40 @@ const expDelta = new Date(Date.now()).getFullYear() - 2019
   </section>
 </BaseLayout>
 
+<script>
+  const solarNav =
+    document.querySelector<HTMLElement>(".hero-visual .solar-system");
+  const compactHero = window.matchMedia("(max-width: 60rem)");
+
+  if (solarNav) {
+    const syncSolarA11y = () => {
+      const compact = compactHero.matches;
+
+      solarNav.toggleAttribute("inert", compact);
+
+      if (compact) {
+        solarNav.setAttribute("aria-hidden", "true");
+        if (solarNav.contains(document.activeElement)) {
+          (document.activeElement as HTMLElement | null)?.blur();
+        }
+      } else {
+        solarNav.removeAttribute("aria-hidden");
+      }
+
+      solarNav.querySelectorAll<HTMLElement>("a").forEach((link) => {
+        if (compact) {
+          link.setAttribute("tabindex", "-1");
+        } else {
+          link.removeAttribute("tabindex");
+        }
+      });
+    };
+
+    syncSolarA11y();
+    compactHero.addEventListener("change", syncSolarA11y);
+  }
+</script>
+
 <style>
   .hero {
     padding-block: clamp(3rem, 9vw, 7rem);
@@ -194,10 +228,9 @@ const expDelta = new Date(Date.now()).getFullYear() - 2019
 
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: 0 clamp(2rem, 6vw, 5rem);
     align-items: center;
-    width: 100%;
   }
 
   .hero-copy {
@@ -258,7 +291,7 @@ const expDelta = new Date(Date.now()).getFullYear() - 2019
   }
 
   .hero-scroll-down {
-    grid-column: span 2;
+    grid-column: 1 / -1;
     place-items: center;
     position: relative;
   }
@@ -541,20 +574,133 @@ const expDelta = new Date(Date.now()).getFullYear() - 2019
 
 
   @media (max-width: 60rem) {
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: calc(100svh - var(--header-height));
+      align-items: center;
+      padding-block: clamp(2.5rem, 8vw, 4.5rem);
+      overflow: hidden;
+    }
+
     .hero-grid,
     .about-grid,
     .contact-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
+    .hero-grid {
+      gap: 0;
+    }
+
+    /* The solar system becomes a blurred backdrop on small screens. */
     .hero-visual {
-      order: -1;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      padding: 0;
+      pointer-events: none;
+    }
+
+    .hero-visual :global(nav.solar-system) {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: clamp(34rem, 115vw, 54rem);
+      min-width: 34rem;
+      max-width: none;
+      margin: 0;
+      transform: translate(-50%, -50%);
+      filter: blur(1px);
+      opacity: 0.85;
+    }
+
+    .hero-visual :global(.solar-system__orbits) {
+      stroke: color-mix(in srgb, var(--color-accent) 40%, var(--color-border));
+      opacity: 0.9;
+    }
+
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(
+          circle at 50% 45%,
+          rgb(16 20 25 / 24%),
+          rgb(16 20 25 / 48%) 72%,
+          rgb(16 20 25 / 72%) 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgb(16 20 25 / 35%),
+          transparent 30%,
+          rgb(16 20 25 / 45%)
+        );
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      order: 1;
+      margin-left: 0;
+      padding-block-start: 0;
+    }
+
+    .hero-scroll-down {
+      position: relative;
+      z-index: 1;
+      order: 2;
+      min-height: 4.5rem;
+      margin-block-start: var(--space-6);
+    }
+
+    .scroll-down {
+      position: absolute;
+      inset: 0;
+    }
+
+    .scroll-down::before {
+      top: 0;
+      height: 3rem;
+    }
+
+    .scroll-down::after {
+      position: absolute;
+      top: calc(3rem - 4px);
+      left: 50%;
+      margin-left: -4px;
+    }
+
+    .hero-facts {
+      margin-block-start: var(--space-8);
+      gap: var(--space-3);
     }
   }
 
   @media (max-width: 40rem) {
     .hero-facts {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .hero-facts dt {
+      font-size: 0.56rem;
+      letter-spacing: 0.06em;
+    }
+
+    .hero-facts dd {
+      font-size: 0.8rem;
+    }
+  }
+
+  @media (max-width: 24rem) {
+    .hero-facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-facts > div:last-child {
+      grid-column: 1 / -1;
     }
   }
 </style>

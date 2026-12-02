@@ -44,7 +44,7 @@ const startAngle = (start: string) =>
             "solar-body--core",
           ]}
           href={coreBody.href}
-          style="--z:1;"
+          style="--z:10;"
           aria-label={`${coreBody.label}: ${coreBody.description}`}
         >
           <span class="solar-body__disc" aria-hidden="true"></span>
@@ -60,7 +60,7 @@ const startAngle = (start: string) =>
       orbitedBodies.map((body, index) => (
         <div
           class="orbit-plane"
-          style={`--tilt:${body.orbit!.tilt}deg; --z:${index + 2};`}
+          style={`--tilt:${body.orbit!.tilt}deg; --z:${index + 2}; --rx-num:${body.orbit!.rx}; --ry-num:${body.orbit!.ry}; --start-angle:${startAngle(body.orbit!.start)}; --duration:${body.orbit!.duration}; --delay:${body.orbit!.delay};`}
         >
           <a
             class:list={[
@@ -153,7 +153,12 @@ const startAngle = (start: string) =>
 
   .solar-system {
     position: relative;
-    width: min(calc(36rem * var(--solar-scale)), 88vw);
+    width: min(100%, calc(36rem * var(--solar-scale)));
+    width: min(
+      100%,
+      calc(36rem * var(--solar-scale)),
+      calc(100svh - var(--header-height) - 6.5rem)
+    );
     aspect-ratio: 1;
     margin-inline: auto;
     isolation: isolate;
@@ -216,7 +221,20 @@ const startAngle = (start: string) =>
   }
 
   .orbit-plane {
+    --orbit-angle: var(--start-angle, 0deg);
+
     z-index: var(--z);
+    /* Lower half of the tilted orbit is nearer the viewer. */
+    z-index: calc(
+      var(--z) +
+        max(
+          0,
+          sign(
+            cos(var(--orbit-angle)) * var(--rx-num) * sin(var(--tilt)) +
+              sin(var(--orbit-angle)) * var(--ry-num) * cos(var(--tilt))
+          )
+        ) * 20
+    );
   }
 
   .solar-body {
@@ -659,6 +677,11 @@ const startAngle = (start: string) =>
 
   @media (prefers-reduced-motion: no-preference) {
     @supports (offset-path: ellipse(1px 1px at 50% 50%)) {
+      .orbit-plane {
+        animation: orbit-angle var(--duration) linear infinite;
+        animation-delay: var(--delay);
+      }
+
       .solar-body--orbit {
         animation:
           solar-orbit var(--duration) linear infinite,
@@ -671,6 +694,8 @@ const startAngle = (start: string) =>
         animation-delay: var(--delay);
       }
 
+      .orbit-plane:has(.solar-body--orbit:hover),
+      .orbit-plane:has(.solar-body--orbit:focus-visible),
       .solar-body--orbit:hover,
       .solar-body--orbit:focus-visible {
         animation-play-state: paused;
@@ -711,81 +736,7 @@ const startAngle = (start: string) =>
     }
   }
 
-  /* Touch, small screens, and browsers without motion paths get a plain grid. */
-  @media (max-width: 48rem), (hover: none) {
-    .solar-system {
-      width: 100%;
-      aspect-ratio: auto;
-    }
-
-    .solar-system__glow,
-    .solar-system__orbits,
-    .solar-labels {
-      display: none;
-    }
-
-    .solar-bodies {
-      position: static;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-3);
-    }
-
-    .orbit-plane {
-      display: contents;
-    }
-
-    .solar-body {
-      position: static;
-      width: auto;
-      height: auto;
-      min-height: 4.5rem;
-      padding: var(--space-4) var(--space-3);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      background: rgb(28 32 37 / 60%);
-      display: flex;
-      align-items: center;
-      gap: var(--space-3);
-      offset-path: none;
-      animation: none;
-      transform: none;
-    }
-
-    .solar-body--core {
-      grid-column: 1 / -1;
-    }
-
-    .solar-body--experience {
-      gap: var(--space-2);
-    }
-
-    .solar-body--experience .binary {
-      width: calc(2.75rem * var(--solar-scale));
-      height: calc(2.75rem * var(--solar-scale));
-    }
-
-    .solar-body__fallback-label {
-      display: grid;
-      gap: 0.08rem;
-      text-align: start;
-    }
-
-    .solar-body__fallback-kicker {
-      color: var(--body-color);
-      font-family: var(--font-mono);
-      font-size: 0.56rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .solar-body:hover .solar-body__disc,
-    .solar-body:focus-visible .solar-body__disc {
-      transform: none;
-    }
-  }
-
+  /* Browsers without motion paths get a plain grid. */
   @supports not (offset-path: ellipse(1px 1px at 50% 50%)) {
     .solar-system {
       width: 100%;

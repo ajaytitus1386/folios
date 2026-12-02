@@ -1,8 +1,19 @@
 ---
-import { site } from "../data/site";
+import { Menu, X } from "@lucide/astro";
+import { site, features } from "../data/site";
+import SocialIcon from "./SocialIcon.astro";
+
+const navItems = site.nav.map((item, index) => ({
+  ...item,
+  index: (index + 1).toString().padStart(2, "0"),
+}));
+const drawerSocial = site.social.filter(
+  (link) => link.icon === "github" || link.icon === "linkedin",
+);
+const hasRadio = features.radio;
 ---
 
-<header class="site-header">
+<header class="site-header" data-site-header>
   <div class="container header-inner">
     <a class="brand" href="/" aria-label={`${site.name} home`}>
       <span class="brand-mark" aria-hidden="true">
@@ -12,28 +23,222 @@ import { site } from "../data/site";
           <circle cx="20" cy="12" r="1.2"></circle>
         </svg>
       </span>
-      <span>{site.name}</span>
+      <span class="brand-name">{site.name}</span>
     </a>
 
-    <nav aria-label="Primary">
+    <nav class="header-nav" aria-label="Primary">
       <ul class="nav-list">
         {
-          site.nav.map((item,idx) => (
+          navItems.map((item) => (
             <li>
-              <a href={item.href}>{"// "}{(idx + 1).toString().padStart(2,"0")}{" "}{item.label.toLocaleUpperCase()}</a>
+              <a href={item.href}>
+                {"// "}
+                {item.index} {item.label.toLocaleUpperCase()}
+              </a>
             </li>
           ))
         }
       </ul>
     </nav>
 
-    <div>Radio</div>
+    <div class="header-actions">
+      <div class="header-radio" aria-hidden="true" data-radio-wave>
+        <span class="header-radio__bars">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span class="header-radio__label">Radio</span>
+      </div>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        data-drawer-open
+        aria-controls="site-drawer"
+        aria-expanded="false"
+        aria-label="Open menu"
+      >
+        <Menu size={20} stroke-width={1.6} aria-hidden="true" />
+      </button>
+    </div>
   </div>
 </header>
 
+<dialog class="site-drawer" id="site-drawer" data-drawer aria-label="Menu">
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <button
+        class="drawer-close"
+        type="button"
+        data-drawer-close
+        aria-label="Close menu"
+      >
+        <X size={20} stroke-width={1.6} aria-hidden="true" />
+      </button>
+    </div>
+
+    <nav aria-label="Primary">
+      <ul class="drawer-nav">
+        {
+          navItems.map((item) => (
+            <li>
+              <a href={item.href}>
+                <span class="drawer-nav__index">{"// "}{item.index}{" "}{item.label.toLocaleUpperCase()}</span>
+
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    {
+      hasRadio && (
+        <section class="drawer-radio" aria-label="Radio controls">
+          <p class="drawer-kicker">Radio</p>
+          <div data-drawer-radio></div>
+        </section>
+      )
+    }
+
+    <div class="drawer-foot">
+      <a class="drawer-email" href={`mailto:${site.email}`}>{site.email}</a>
+      <nav class="drawer-socials" aria-label="Profiles">
+        {
+          drawerSocial.map((link) => (
+            <a
+              class:list={["drawer-social", `drawer-social--${link.accent}`]}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={link.label}
+              title={link.label}
+            >
+              <SocialIcon name={link.icon} size={18} />
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const drawer = document.querySelector<HTMLDialogElement>("[data-drawer]");
+
+  if (drawer) {
+    const openers = document.querySelectorAll<HTMLElement>("[data-drawer-open]");
+    const closers = drawer.querySelectorAll<HTMLElement>("[data-drawer-close]");
+    let lastTrigger: HTMLElement | null = null;
+    let afterClose: (() => void) | null = null;
+    let closing = false;
+
+    const setExpanded = (expanded: boolean) => {
+      openers.forEach((button) =>
+        button.setAttribute("aria-expanded", String(expanded)),
+      );
+    };
+
+    const setLocked = (locked: boolean) => {
+      document.documentElement.classList.toggle("drawer-open", locked);
+    };
+
+    const openDrawer = (trigger: HTMLElement) => {
+      if (drawer.open) return;
+      lastTrigger = trigger;
+      drawer.showModal();
+      requestAnimationFrame(() => drawer.classList.add("is-open"));
+      setExpanded(true);
+      setLocked(true);
+      drawer.querySelector<HTMLElement>("[data-drawer-close]")?.focus();
+    };
+
+    const closeDrawer = (action?: () => void) => {
+      if (!drawer.open || closing) {
+        action?.();
+        return;
+      }
+      closing = true;
+      afterClose = action ?? null;
+      drawer.classList.remove("is-open");
+      // Unlock the page immediately so same-page anchor links can scroll.
+      setLocked(false);
+
+      const finish = () => {
+        closing = false;
+        if (drawer.open) drawer.close();
+        setExpanded(false);
+        const next = afterClose;
+        afterClose = null;
+        if (next) {
+          next();
+        } else {
+          lastTrigger?.focus();
+        }
+      };
+
+      const duration = window.matchMedia("(prefers-reduced-motion: reduce)")
+        .matches
+        ? 0
+        : 200;
+      window.setTimeout(finish, duration);
+    };
+
+    openers.forEach((button) => {
+      button.addEventListener("click", () => openDrawer(button));
+    });
+
+    closers.forEach((button) => {
+      button.addEventListener("click", () => closeDrawer());
+    });
+
+    drawer.addEventListener("click", (event) => {
+      if (event.target === drawer) closeDrawer();
+    });
+
+    drawer.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeDrawer();
+    });
+
+    drawer.addEventListener("close", () => {
+      closing = false;
+      drawer.classList.remove("is-open");
+      setExpanded(false);
+      setLocked(false);
+    });
+
+    drawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const url = new URL(link.href, window.location.href);
+        const samePageHash =
+          url.pathname === window.location.pathname && url.hash.length > 0;
+
+        if (samePageHash) {
+          event.preventDefault();
+          const target = document.querySelector(url.hash);
+
+          // Close the modal before scrolling. Closing a native dialog restores
+          // the scroll position it captured when it opened, which otherwise
+          // undoes the anchor jump.
+          closeDrawer(() => {
+            window.history.pushState(null, "", url.hash);
+            target?.scrollIntoView();
+          });
+          return;
+        }
+
+        closeDrawer();
+      });
+    });
+  }
+</script>
+
 <style>
   .site-header {
-    
     inset-block-start: 0;
     z-index: var(--z-header);
     border-bottom: 1px solid var(--color-border-soft);
@@ -44,7 +249,6 @@ import { site } from "../data/site";
     animation-timeline: scroll(root);
     animation-fill-mode: forwards;
     animation-range: 400px 800px;
-
   }
 
   @keyframes changeHeader {
@@ -68,7 +272,7 @@ import { site } from "../data/site";
       top: 80%;
       left: 50%;
       transform: translateX(-50%);
-      width: 60%;
+      width: max(60%, 54rem);
       border: 1px solid var(--color-border-soft);
       border-radius: var(--radius-md);
     }
@@ -80,12 +284,12 @@ import { site } from "../data/site";
     align-items: center;
     justify-content: space-between;
     gap: var(--space-5);
-    flex-wrap: wrap;
     padding-block: var(--space-3);
   }
 
   .brand {
     display: inline-flex;
+    flex: none;
     align-items: center;
     gap: var(--space-3);
     color: var(--color-text);
@@ -98,6 +302,7 @@ import { site } from "../data/site";
     display: grid;
     width: 2rem;
     height: 2rem;
+    flex: none;
     place-items: center;
     border: 1px solid var(--color-border);
     border-radius: 50%;
@@ -138,24 +343,330 @@ import { site } from "../data/site";
   }
 
   .nav-list a:hover {
-    /* background: var(--color-surface); */
     color: var(--color-accent);
   }
 
-  @media (max-width: 40rem) {
+  .header-actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .header-radio {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+  }
+
+  .header-radio__bars {
+    display: flex;
+    width: 1.35rem;
+    height: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+  }
+
+  .header-radio__bars span {
+    width: 2px;
+    height: 42%;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    opacity: 0.68;
+  }
+
+  .header-radio__bars span:nth-child(2) {
+    height: 88%;
+  }
+
+  .header-radio__bars span:nth-child(3) {
+    height: 62%;
+  }
+
+  .header-radio__bars span:nth-child(4) {
+    height: 100%;
+  }
+
+  .header-radio__bars span:nth-child(5) {
+    height: 34%;
+  }
+
+  .header-radio__label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .menu-toggle,
+  .drawer-close {
+    display: inline-grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text);
+    transition:
+      background var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .menu-toggle:hover,
+  .drawer-close:hover {
+    border-color: color-mix(
+      in srgb,
+      var(--color-accent) 55%,
+      var(--color-border)
+    );
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+    color: var(--color-accent);
+  }
+
+  /* Drawer */
+  .site-drawer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    overflow: hidden;
+  }
+
+  .site-drawer:not([open]) {
+    display: none;
+  }
+
+  .site-drawer::backdrop {
+    background: rgb(5 8 12 / 72%);
+    backdrop-filter: blur(3px);
+  }
+
+  .drawer-panel {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    display: flex;
+    width: min(24rem, 90vw);
+    flex-direction: column;
+    gap: var(--space-8);
+    padding: calc(var(--space-6) + env(safe-area-inset-top)) var(--space-6)
+      calc(var(--space-8) + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    border-inline-start: 1px solid var(--color-border);
+    background: var(--color-canvas-deep);
+    box-shadow: var(--shadow-panel);
+    transform: translateX(100%);
+    transition: transform 200ms var(--ease-standard);
+  }
+
+  .site-drawer.is-open .drawer-panel {
+    transform: translateX(0);
+  }
+
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-4);
+  }
+
+  .drawer-kicker {
+    margin: 0;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .drawer-nav {
+    display: grid;
+    gap: var(--space-1);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .drawer-nav a {
+    display: flex;
+    min-height: 3.75rem;
+    align-items: center;
+    gap: var(--space-4);
+    border-bottom: 1px solid var(--color-border-soft);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  .drawer-nav a:hover {
+    color: var(--color-accent);
+  }
+
+  .drawer-nav__index {
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+  }
+
+  .drawer-foot {
+    display: grid;
+    gap: var(--space-4);
+    margin-block-start: auto;
+    padding-block-start: var(--space-5);
+    border-top: 1px solid var(--color-border-soft);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  .drawer-email {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .drawer-email:hover {
+    color: var(--color-accent);
+  }
+
+  .drawer-socials {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .drawer-social {
+    --social-accent: var(--color-accent);
+
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border: 1px solid
+      color-mix(in srgb, var(--social-accent) 38%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--social-accent) 9%, transparent);
+    color: var(--social-accent);
+    text-decoration: none;
+    transition:
+      background var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-standard);
+  }
+
+  .drawer-social--bone {
+    --social-accent: var(--body-projects);
+  }
+
+  .drawer-social--teal {
+    --social-accent: var(--color-accent-strong);
+  }
+
+  .drawer-social:hover {
+    border-color: color-mix(in srgb, var(--social-accent) 70%, transparent);
+    background: color-mix(in srgb, var(--social-accent) 16%, transparent);
+    color: var(--color-text);
+    transform: translateY(-1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .drawer-panel {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 64rem) {
+    .site-header {
+      animation-name: changeHeaderMobile;
+    }
+
+    @keyframes changeHeaderMobile {
+      0% {
+        position: fixed;
+        opacity: 0%;
+        width: 100%;
+        top: 0%;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      50% {
+        top: calc(100% - 5rem - env(safe-area-inset-bottom));
+        opacity: 0%;
+      }
+
+      100% {
+        position: fixed;
+        opacity: 100%;
+        top: calc(100% - 5rem - env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 1.5rem);
+        border: 1px solid var(--color-border-soft);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-panel);
+      }
+    }
+
     .header-inner {
-      align-items: flex-start;
-      flex-direction: column;
+      min-height: 3.75rem;
+      gap: var(--space-3);
+      padding-block: var(--space-2);
+    }
+
+    .header-nav {
+      display: none;
+    }
+
+    .brand-name {
+      font-size: 0.95rem;
+    }
+
+    .header-radio__label {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-grid;
+    }
+  }
+
+  @media (max-width: 24rem) {
+    .brand {
       gap: var(--space-2);
     }
 
-    .nav-list {
-      flex-wrap: wrap;
+    .brand-name {
+      max-width: 6.5rem;
+      overflow: hidden;
+      font-size: 0.86rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    .nav-list a {
-      min-height: 2.25rem;
-      padding-inline: var(--space-2);
+    .header-actions {
+      gap: var(--space-2);
     }
   }
 </style>

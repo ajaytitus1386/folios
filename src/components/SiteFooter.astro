@@ -89,4 +89,11 @@ const footerSocial = site.social.filter((link) => link.icon === "github");
   .footer-links .footer-social:hover {
     color: var(--color-text);
   }
+
+  @media (max-width: 64rem) {
+    .footer-inner {
+      /* Keep the footer content clear of the floating mobile dock. */
+      padding-block-end: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+  }
 </style>
