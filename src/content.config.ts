@@ -11,7 +11,6 @@ const shared = {
   title: z.string().trim().min(1),
   description: z.string().trim().min(1).max(300),
   draft: z.boolean().default(true),
-  tags,
   cover: z.any().optional(),
   coverAlt: z.string().trim().min(1).optional(),
 };
@@ -26,12 +25,27 @@ const projects = defineCollection({
       .object({
         ...shared,
         cover: image().optional(),
+        tags,
         role: z.string().trim().min(1),
         status: z.enum(["active", "completed", "archived"]),
         stack: z.array(z.string().trim().min(1)).min(1),
         featured: z.boolean().default(false),
         order: z.number().int().nonnegative().default(100),
         year: z.number().int().min(1900).max(2100).optional(),
+        category: z.string().trim().min(1).optional(),
+        descriptor: z.string().trim().min(1).optional(),
+        bento: z.enum(["feature", "standard"]).default("standard"),
+        accent: z.enum(["cyan", "teal", "amber", "bone", "coral"]).default("cyan"),
+        gallery: z
+          .array(
+            z
+              .object({
+                src: image(),
+                alt: z.string().trim().min(1),
+              })
+              .strict(),
+          )
+          .default([]),
         liveUrl: z
           .url()
           .refine((value) => value.startsWith("https://"), {
@@ -76,6 +90,12 @@ const posts = defineCollection({
         cover: image().optional(),
         publishedAt: z.coerce.date(),
         updatedAt: z.coerce.date().optional(),
+        platform: z.enum(["youtube", "linkedin", "website"]).default("website"),
+        externalUrl: z
+          .url()
+          .refine((value) => value.startsWith("https://"), {
+            message: "externalUrl must use HTTPS",
+          }),
       })
       .strict()
       .superRefine((data, context) => {

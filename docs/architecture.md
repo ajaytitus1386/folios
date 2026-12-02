@@ -39,9 +39,15 @@ folios/
     fonts/                  # Space Grotesk + JetBrains Mono WOFF2 and OFL notices
   src/
     README.md
+    assets/projects/bento-placeholder.webp # shared bento slideshow fallback
     content.config.ts
     content/
       projects/
+        canvex.mdx          # draft bento placeholders
+        harper.mdx
+        dudo.mdx
+        screendle.mdx
+        folio.mdx
         example-project.mdx # draft, development-only sample
         README.md
       posts/
@@ -49,28 +55,33 @@ folios/
         README.md
     components/
       ButtonLink.astro
-      PostList.astro
+      ContentList.astro
+      PlatformIcon.astro
       ProjectCard.astro
       ProjectGrid.astro
       SectionHeading.astro
       SiteFooter.astro
       SiteHeader.astro
+      SocialIcon.astro
       Tag.astro
+      about/{EducationCard.astro,SkillCard.astro}
+      experience/ExperienceTimeline.astro
+      projects/ProjectBento.astro
       hero/{HeroOrbit.astro,SolarSystem.astro}
       mdx/Callout.astro
       radio/RadioPlayer.astro
       ui/                   # native primitives when needed
-    data/{site.ts,experience.ts,hero.ts,radio.ts}
+    data/{site.ts,about.ts,experience.ts,hero.ts,radio.ts}
     layouts/{BaseLayout.astro,ProjectLayout.astro,PostLayout.astro}
-    lib/{content.ts,format.ts,routes.ts}
+    lib/{content.ts,format.ts,platforms.ts,routes.ts}
     scripts/radio.ts
     styles/{tokens.css,fonts.css,global.css,prose.css}
     pages/
       index.astro
       projects/index.astro
       projects/[...id].astro
-      posts/index.astro
-      posts/[...id].astro
+      content/index.astro
+      content/[...id].astro
       404.astro
       rss.xml.ts
       robots.txt.ts

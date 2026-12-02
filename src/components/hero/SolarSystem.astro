@@ -7,7 +7,8 @@ const orbitedBodies = heroBodies.filter((body) => body.orbit);
 const startAngle = (start: string) =>
   `${Number.parseFloat(start) * 3.6}deg`;
 ---
-
+<!-- Add this idea: On initial page load - the sun will be magnifieid and all the planets will be arranged in a line above it -->
+<!-- in the first few seconds sun zooms out and the orbits blink into existence (randomize three orbit patterns) then each planet snaps to its orbit and bgein to revolve in a staggered pattern one by one -->
 <nav class="solar-system" aria-label="Explore the portfolio">
   <div class="solar-system__glow" aria-hidden="true"></div>
 
@@ -308,10 +309,10 @@ const startAngle = (start: string) =>
     --body-lo: var(--body-projects-lo);
   }
 
-  .solar-body--writing {
-    --body-color: var(--body-writing);
-    --body-hi: var(--body-writing-hi);
-    --body-lo: var(--body-writing-lo);
+  .solar-body--content {
+    --body-color: var(--body-content);
+    --body-hi: var(--body-content-hi);
+    --body-lo: var(--body-content-lo);
   }
 
   .solar-body--contact {
@@ -352,10 +353,10 @@ const startAngle = (start: string) =>
     height: calc(2.05rem * var(--solar-scale));
   }
 
-  .solar-body--writing .solar-body__disc {
+  .solar-body--content .solar-body__disc {
     width: calc(1.35rem * var(--solar-scale));
     height: calc(1.35rem * var(--solar-scale));
-    border-color: var(--body-writing);
+    border-color: var(--body-content);
     background:
       radial-gradient(
         circle at 34% 28%,
@@ -369,8 +370,8 @@ const startAngle = (start: string) =>
         #101316 100%
       );
     box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--body-writing) 28%, transparent),
-      0 0 10px color-mix(in srgb, var(--body-writing) 16%, transparent);
+      0 0 0 1px color-mix(in srgb, var(--body-content) 28%, transparent),
+      0 0 10px color-mix(in srgb, var(--body-content) 16%, transparent);
   }
 
   .solar-body--contact .solar-body__disc {
@@ -527,7 +528,7 @@ const startAngle = (start: string) =>
     );
   }
 
-  /* Writing intentionally has no surface texture: dark gray fill, olive outline. */
+  /* Content intentionally has no surface texture: dark gray fill, olive outline. */
 
   .solar-body:hover .solar-body__disc,
   .solar-body:focus-visible .solar-body__disc {
@@ -607,8 +608,8 @@ const startAngle = (start: string) =>
     color: var(--body-projects);
   }
 
-  .solar-label--writing .solar-label__kicker {
-    color: var(--body-writing);
+  .solar-label--content .solar-label__kicker {
+    color: var(--body-content);
   }
 
   .solar-label--contact .solar-label__kicker {
@@ -624,7 +625,7 @@ const startAngle = (start: string) =>
   .solar-system:has(.solar-body--about:hover) .solar-label--about,
   .solar-system:has(.solar-body--experience:hover) .solar-label--experience,
   .solar-system:has(.solar-body--projects:hover) .solar-label--projects,
-  .solar-system:has(.solar-body--writing:hover) .solar-label--writing,
+  .solar-system:has(.solar-body--content:hover) .solar-label--content,
   .solar-system:has(.solar-body--contact:hover) .solar-label--contact {
     opacity: 1;
     visibility: visible;
@@ -637,8 +638,8 @@ const startAngle = (start: string) =>
     .solar-label--experience,
   .solar-system:not(:has(.solar-body:hover)):has(.solar-body--projects:focus-visible)
     .solar-label--projects,
-  .solar-system:not(:has(.solar-body:hover)):has(.solar-body--writing:focus-visible)
-    .solar-label--writing,
+  .solar-system:not(:has(.solar-body:hover)):has(.solar-body--content:focus-visible)
+    .solar-label--content,
   .solar-system:not(:has(.solar-body:hover)):has(.solar-body--contact:focus-visible)
     .solar-label--contact {
     opacity: 1;

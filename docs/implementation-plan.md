@@ -69,7 +69,7 @@ folios/
       SectionHeading.astro
       ProjectCard.astro
       ProjectGrid.astro
-      PostList.astro
+      ContentList.astro
       hero/
         SolarSystem.astro    # feature flag off by default
         SolarBody.astro
@@ -266,7 +266,7 @@ Verify actual contrast after choosing final color pairs. The export’s AAA clai
 Use small, composable `.astro` components:
 
 - Primitives: `ButtonLink`, `Tag`, `Panel`, `SectionHeading`.
-- Patterns: `ProjectCard`, `ProjectGrid`, `PostList`, `ExperienceTimeline`.
+- Patterns: `ProjectCard`, `ProjectGrid`, `ContentList`, `ExperienceTimeline`.
 - Layout: `BaseLayout`, `ProjectLayout`, `PostLayout`.
 - MDX-only: `Callout`, `Figure`.
 
@@ -408,15 +408,15 @@ repoUrl: "https://github.com/example/project"
 
 Remove any optional field that is not true or does not exist. Do not use `#` as a placeholder link.
 
-### 7.2 Add or edit a post
+### 7.2 Add or edit a content entry
 
 1. Copy `docs/templates/post.mdx` to `src/content/posts/<kebab-case-name>.mdx`.
-2. Set a real `publishedAt` date in `YYYY-MM-DD` form and keep `draft: true`.
-3. Put article images in `src/content/posts/<kebab-case-name>/`.
-4. Write the article in ordinary Markdown first. Add a reusable MDX component only when Markdown cannot express it.
+2. Set a real `publishedAt` date in `YYYY-MM-DD` form, a platform, an external HTTPS URL, and keep `draft: true`.
+3. Put thumbnail images in `src/content/posts/<kebab-case-name>/`.
+4. Write the local summary and notes in ordinary Markdown first. Add a reusable MDX component only when Markdown cannot express it.
 5. Run `npm run dev`; drafts are local-only.
-6. Set `draft: false`, run `npm run check` and `npm run build`, and inspect `/posts/<name>/`.
-7. If the post is corrected later, add `updatedAt`; do not silently rewrite `publishedAt` unless the article is being republished.
+6. Set `draft: false`, run `npm run check` and `npm run build`, and inspect `/content/<name>/`.
+7. If the entry is corrected later, add `updatedAt`; do not silently rewrite `publishedAt` unless the content is being republished.
 
 Posts sort newest-first. A future `publishedAt` is excluded even when `draft: false`. There is no scheduler; a new build is required after the date passes.
 
@@ -485,7 +485,7 @@ Current mapping, editable in one file:
 | Star | About | `/#about` |
 | Planet | Experience | `/#experience` |
 | Planet | Projects | `/#projects` |
-| Moon | Writing | `/#writing` |
+| Moon | Content | `/#content` |
 | Probe | Contact | `/#contact` |
 
 Each destination must already exist. Use real anchors, not JavaScript-only handlers.
@@ -664,7 +664,7 @@ Manual checks are required; automated Lighthouse or axe results are evidence, no
 | MDX typography | `src/styles/prose.css` | Scope to `.prose`. |
 | Local fonts and licenses | `public/fonts/` and `src/styles/fonts.css` | Preload only critical weights. |
 | Project metadata/body | `src/content/projects/*.mdx` | Filename is the URL; drafts stay local. |
-| Post metadata/body | `src/content/posts/*.mdx` | Dates are quoted `YYYY-MM-DD`. |
+| Content metadata/body | `src/content/posts/*.mdx` | Dates are quoted `YYYY-MM-DD`; include `platform` and `externalUrl`. |
 | Publication/sort policy | `src/lib/content.ts` | One source for all public surfaces. |
 | Schema fields | `src/content.config.ts` | Update docs and templates when fields change. |
 | Sitemap/RSS | `src/pages/rss.xml.ts` and sitemap config | Filter with the same public helpers. |
@@ -696,7 +696,7 @@ npm run preview
 | Decision | Proposed default | Impact if changed |
 | --- | --- | --- |
 | shadcn/ui | Off; native Astro/CSS first | Adds React, Tailwind, client JS, and a second styling vocabulary. |
-| Solar-body mapping | About, Projects, Writing, Contact | Changes hero data and link destinations only. |
+| Solar-body mapping | About, Projects, Content, Contact | Changes hero data and link destinations only. |
 | Solar-system animation | Decorative only; stable links | Moving links would require a usability review. |
 | Radio API | Radio Browser with curated stations and fallbacks | A different provider or self-hosted API needs a new plan. |
 | Cross-page audio | Same-page playback in v1 | Persistent audio needs a client router or `transition:persist`. |

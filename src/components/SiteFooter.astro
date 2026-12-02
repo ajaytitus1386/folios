@@ -1,7 +1,9 @@
 ---
 import { site } from "../data/site";
+import SocialIcon from "./SocialIcon.astro";
 
 const year = new Date().getFullYear();
+const footerSocial = site.social.filter((link) => link.icon === "github");
 ---
 
 <footer class="site-footer">
@@ -16,9 +18,15 @@ const year = new Date().getFullYear();
     <div class="footer-links">
       <a href={`mailto:${site.email}`}>{site.email}</a>
       {
-        site.social.map((link) => (
-          <a href={link.href} rel="noreferrer" target="_blank">
-            {link.label}
+        footerSocial.map((link) => (
+          <a
+            class="footer-social"
+            href={link.href}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <SocialIcon name={link.icon} size={15} />
+            <span>{link.label}</span>
           </a>
         ))
       }
@@ -69,7 +77,16 @@ const year = new Date().getFullYear();
     text-decoration: none;
   }
 
+  .footer-links a.footer-social {
+    gap: var(--space-2);
+    color: var(--body-projects);
+  }
+
   .footer-links a:hover {
     color: var(--color-accent);
+  }
+
+  .footer-links .footer-social:hover {
+    color: var(--color-text);
   }
 </style>

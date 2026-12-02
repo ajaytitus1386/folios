@@ -5,7 +5,7 @@ This is the runnable Astro application. The planning documents live in `../docs/
 - `content/`: trusted local MDX and adjacent source assets. The content loaders match only top-level `*.mdx`.
 - `components/`: Astro presentation components; `mdx/` holds article components, `hero/` holds the optional solar hero, and `radio/` holds the optional player shell.
 - `data/`: site identity, navigation, experience, feature flags, and optional-feature configuration.
-- `layouts/`: shared document, project, and post layouts.
+- `layouts/`: shared document, project, and content layouts.
 - `lib/`: publication policy, sorting, date formatting, and URL helpers.
 - `pages/`: static routes, RSS, robots, and 404.
 - `scripts/`: small client-side enhancements; the radio player behavior lives here.

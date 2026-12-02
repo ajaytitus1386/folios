@@ -18,7 +18,7 @@ Inventory from the local `../Portio` source on 2026-11-08. No legacy files have 
 | `src/projects/home/avalonlogo.md` | Avalon Logo Design / `illustrator-avalonlogo` | `avalon-logo` | No priority seen; preserve if relevant and rights allow. |
 | `src/projects/about/about.md` | legacy about content | structured about data | Review separately rather than making a public project. |
 
-No post collection was observed. A writing section may launch with an empty state rather than fabricated articles.
+No content collection was observed. A content section may launch with an empty state rather than fabricated articles.
 
 ## Field mapping
 

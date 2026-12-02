@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "A static portfolio and writing archive built with Astro and MDX.",
+  "description": "A static portfolio and content archive built with Astro and MDX.",
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
@@ -14,6 +14,7 @@
     "@astrojs/mdx": "^8.1.3",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
+    "@iconify-json/mdi": "^1.2.3",
     "@lucide/astro": "^1.75.0",
     "astro": "^7.4.7"
   },

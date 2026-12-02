@@ -1,0 +1,201 @@
+---
+import { Image } from "astro:assets";
+import { ArrowUpRight } from "@lucide/astro";
+import PlatformIcon from "./PlatformIcon.astro";
+import { formatDate } from "../lib/format";
+import { contentPlatformCta } from "../lib/platforms";
+import { contentPath } from "../lib/routes";
+import type { PostEntry } from "../lib/content";
+
+interface Props {
+  posts: PostEntry[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class="content-list">
+  {
+    posts.map((post) => {
+      const { data } = post;
+      return (
+        <li class="content-row">
+          <div class="content-main">
+            <div class="content-meta">
+              <time datetime={data.publishedAt.toISOString()}>
+                {formatDate(data.publishedAt)}
+              </time>
+              {data.draft && <span class="draft-badge">Draft</span>}
+            </div>
+
+            <h3 class="content-title">
+              <a href={contentPath(post.id)}>{data.title}</a>
+            </h3>
+
+            <p class="content-summary">{data.description}</p>
+
+            <a
+              class="content-cta"
+              href={data.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${contentPlatformCta[data.platform]} — ${data.title} (opens in a new tab)`}
+            >
+              <PlatformIcon platform={data.platform} size={14} />
+              <span>{contentPlatformCta[data.platform]}</span>
+              <ArrowUpRight size={13} stroke-width={1.8} aria-hidden="true" />
+            </a>
+          </div>
+
+          <div class="content-thumb" aria-hidden="true">
+            {data.cover ? (
+              <Image
+                src={data.cover}
+                alt=""
+                widths={[160, 240, 320, 480]}
+                sizes="(max-width: 48rem) 84px, 120px"
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <span class="content-thumb__fallback">
+                <PlatformIcon platform={data.platform} size={22} />
+              </span>
+            )}
+          </div>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .content-list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .content-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    align-items: start;
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .content-main {
+    min-width: 0;
+  }
+
+  .content-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .draft-badge {
+    padding: 0.15rem 0.45rem;
+    border: 1px solid var(--color-amber);
+    border-radius: var(--radius-pill);
+    color: var(--color-amber);
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+  }
+
+  .content-title {
+    margin: var(--space-2) 0 0;
+    font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+
+  .content-title a {
+    text-decoration: none;
+  }
+
+  .content-title a:hover {
+    color: var(--color-accent);
+  }
+
+  .content-summary {
+    max-width: 64ch;
+    margin: var(--space-2) 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .content-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-block-start: var(--space-4);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .content-cta:hover {
+    color: var(--color-accent-strong);
+  }
+
+  .content-thumb {
+    display: grid;
+    width: clamp(5.25rem, 9vw, 7.5rem);
+    aspect-ratio: 4 / 3;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
+  .content-thumb :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .content-thumb__fallback {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    background:
+      radial-gradient(
+        circle at 50% 38%,
+        rgb(149 251 255 / 12%),
+        transparent 58%
+      ),
+      linear-gradient(145deg, var(--color-surface-raised), var(--color-canvas-deep));
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 40rem) {
+    .content-row {
+      grid-template-columns: minmax(0, 1fr) 5rem;
+      gap: var(--space-4);
+    }
+
+    .content-thumb {
+      width: 5rem;
+    }
+
+    .content-cta {
+      align-items: flex-start;
+      line-height: 1.5;
+    }
+  }
+</style>

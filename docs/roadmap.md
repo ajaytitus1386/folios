@@ -28,7 +28,7 @@ No delivery dates are assumed. This checklist separates the current planning fou
 - [ ] Finish the full visual implementation. (A static orbital hero and scoped styles are in place.)
 - [ ] Verify identity, experience, skills, availability, and contact profiles with owner.
 - [ ] Migrate and approve selected legacy projects, images, and case studies.
-- [ ] Add approved real posts or an honest writing empty state.
+- [ ] Add approved real content entries or an honest content empty state.
 - [ ] Ensure no inert contact form, invented telemetry, metrics, or placeholder links.
 
 ## 3. Quality and deployment
@@ -47,7 +47,7 @@ No delivery dates are assumed. This checklist separates the current planning fou
 The solar hero is implemented and enabled; the radio remains disabled. See [hero solar system](hero-solar-system.md) and [implementation plan sections 9 and 10](implementation-plan.md#9-proposed-feature-a-25d-solar-system-hero).
 
 - [x] Approve the CSS/SVG 2.5D solar-system hero.
-- [x] Confirm the five body labels and destinations: About, Experience, Projects, Writing, Contact.
+- [x] Confirm the five body labels and destinations: About, Experience, Projects, Content, Contact.
 - [x] Implement the solar hero behind `features.solarSystem`, with mobile grid fallback and reduced-motion support.
 - [ ] Tune orbit spacing, body phases, speeds, sizes, and label styling against the screenshot.
 - [ ] Approve or reject the radio player, including station curation and attribution.
@@ -61,7 +61,7 @@ The solar hero is implemented and enabled; the radio remains disabled. See [hero
 | --- | --- |
 | Approve framework and styling? | Astro + MDX + native CSS; no React or Tailwind by default. |
 | Adopt shadcn/ui? | Not by default. It needs React + Tailwind; use only for justified interactive islands. |
-| Solar-system hero? | Implemented: About is central; Experience, Projects, Writing, and Contact orbit outward. Visual tuning pending. |
+| Solar-system hero? | Implemented: About is central; Experience, Projects, Content, and Contact orbit outward. Visual tuning pending. |
 | Radio player? | Proposed post-v1, user-initiated, Radio Browser API plus local fallbacks, no autoplay. |
 | Palette and corner rules disagree in export? | Prefer screenshot/frontmatter with restrained rounded panels; confirm before implementation. |
 | Contact form required? | Direct email/profile links for v1; submission would need a separate backend/service decision. |

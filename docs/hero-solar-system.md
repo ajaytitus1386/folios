@@ -4,7 +4,7 @@ Status: implemented and enabled on 2026-11-18. Visual tuning remains open.
 
 ## Approach
 
-- **About is the central star.** Experience, Projects, Writing, and Contact orbit outward in that order.
+- **About is the central star.** Experience, Projects, Content, and Contact orbit outward in that order.
 - Orbit lines are **static SVG ellipses**, each rotated by its own tilt angle.
 - Bodies move with **CSS `offset-path` + `offset-distance`** inside rotated orbit planes. There is no canvas, WebGL, animation library, or client JavaScript.
 - Directional lighting uses a rotating `.solar-body__shade` overlay. The shade angle is computed from the orbit phase and ellipse radii, so the dark side tracks the outward direction rather than a fixed light source.
@@ -43,7 +43,7 @@ Status: implemented and enabled on 2026-11-18. Visual tuning remains open.
 | Orbit-only scale | `orbit.rx` / `orbit.ry` in `src/data/hero.ts` | Changes one orbit without changing body or label sizes. |
 | Body size | `size` in `src/data/hero.ts` and `.solar-body--<id>` CSS | `lg`, `md`, `sm`; the id class also controls color/material. Individual disc widths live in the `<id>` rules. |
 | Body material | `--body-<id>-*` tokens in `src/styles/tokens.css` | Base, highlight, and shadow color for each body. |
-| Surface texture | `.solar-body--writing`, `.solar-body--projects`, `.solar-body--contact` in `SolarSystem.astro` | Writing is a dark gray fill with an olive outline; Projects uses banding; Contact uses a probe ring. |
+| Surface texture | `.solar-body--content`, `.solar-body--projects`, `.solar-body--contact` in `SolarSystem.astro` | Content is a dark gray fill with an olive outline; Projects uses banding; Contact uses a probe ring. |
 | Binary pair | `binary: true` in `src/data/hero.ts`; `.binary` rules in `SolarSystem.astro` | Experience renders two probe-sized nodes and a cyan tether. |
 | Binary node size / separation | `.binary__node`, `.binary__node--a/--b` | Node size is `0.95rem × --solar-scale`; center separation is `±1.1rem × --solar-scale`. |
 | Binary tether | `.binary__tether` | Width, height, gradients, opacity, and glow. |
@@ -94,14 +94,14 @@ Example: `delay: -20s` with `duration: 58s` is roughly `34%`.
 
 ## Acceptance checks
 
-- [x] About is central; Experience, Projects, Writing, and Contact orbit outward.
+- [x] About is central; Experience, Projects, Content, and Contact orbit outward.
 - [x] Orbit lines are static.
 - [x] Bodies animate along the path.
 - [x] Hover shows one name tag; animation pauses.
 - [x] Keyboard focus shows one name tag.
 - [x] Name tags render above every orbit plane, including the largest outer orbit.
 - [x] The temporary hover-instruction hint is removed.
-- [x] Clicking scrolls to `#about`, `#experience`, `#projects`, `#writing`, or `#contact`.
+- [x] Clicking scrolls to `#about`, `#experience`, `#projects`, `#content`, or `#contact`.
 - [x] Outer bodies have higher z-index.
 - [x] Mobile uses a labeled grid.
 - [x] Reduced-motion mode has no orbit animation.

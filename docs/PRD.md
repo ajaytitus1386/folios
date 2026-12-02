@@ -8,7 +8,7 @@
 
 ## 1. Problem and outcome
 
-Replace the existing Gatsby portfolio with a fast, readable engineering portfolio and writing archive. Preserve useful work and identity while reducing dependency, publishing, and hosting complexity. The design should evoke scientific instrumentation without making visitors learn a fictional interface to find real information.
+Replace the existing Gatsby portfolio with a fast, readable engineering portfolio and content archive. Preserve useful work and identity while reducing dependency, publishing, and hosting complexity. The design should evoke scientific instrumentation without making visitors learn a fictional interface to find real information.
 
 Success means the owner can add a project or post in Git, build without content APIs or credentials, and deploy portable HTML/CSS/assets to Pages. Self-dependence means no required CMS, database, runtime framework server, remote fonts, icon CDN, form SaaS, or analytics service. Package downloads are still required for a fresh development install; this is not a dependency-free build.
 
@@ -16,7 +16,7 @@ Success means the owner can add a project or post in Git, build without content 
 
 - Recruiters/hiring managers: identify role, experience, strongest work, and contact details quickly.
 - Engineering collaborators/clients: inspect technical decisions, responsibilities, outcomes, source, and live work.
-- Readers: browse posts and consume accessible technical writing.
+- Readers: browse content and consume accessible technical notes.
 - Owner: edit content and assets locally without touching page templates for routine publishing.
 
 ## 3. Scope
@@ -25,9 +25,9 @@ Success means the owner can add a project or post in Git, build without content 
 
 | ID | Requirement | Acceptance |
 | --- | --- | --- |
-| F1 | Homepage: identity, introduction, about/skills, experience, featured projects, recent writing, contact | Meaningful content is rendered in HTML; section anchors work without JS. |
+| F1 | Homepage: identity, introduction, about/skills, experience, featured projects, recent content, contact | Meaningful content is rendered in HTML; section anchors work without JS. |
 | F2 | Project index `/projects/` and project detail `/projects/<slug>/` | Local MDX drives both; featured projects link to full case studies. |
-| F3 | Post index `/posts/` and post detail `/posts/<slug>/` | Local MDX, newest-first dates, readable code blocks, empty state if no published posts. |
+| F3 | Content index `/content/` and content detail `/content/<slug>/` | Local MDX, newest-first dates, platform CTA, readable code blocks, empty state if no published content. |
 | F4 | Schema-validated metadata | Missing required fields, invalid dates/URLs, and duplicate public slugs fail validation. |
 | F5 | Safe publishing | Drafts and future-dated posts produce no public detail routes or index/feed/sitemap entries. Previewing drafts is local only. |
 | F6 | Direct contact | Real email and verified profile links; no inert send button or simulated form submission. |
@@ -44,11 +44,11 @@ Two post-v1 enhancements are proposed: an implemented CSS/SVG 2.5D solar-system 
 
 ## 4. Information architecture
 
-- `/`: overview with `#about`, `#experience`, `#projects`, `#writing`, `#contact`.
+- `/`: overview with `#about`, `#experience`, `#projects`, `#content`, `#contact`.
 - `/projects/`: complete published project list.
 - `/projects/<slug>/`: case study with role, context, approach, results, and optional source/live links.
-- `/posts/`: published writing list.
-- `/posts/<slug>/`: article with title, summary, publication/update dates, tags, body.
+- `/content/`: published content list.
+- `/content/<slug>/`: entry with title, summary, publication/update dates, platform CTA, body.
 - `/404.html`, `/sitemap-index.xml` (or documented equivalent), `/robots.txt`, `/rss.xml`.
 - Taxonomy pages/pagination are deferred until content volume justifies them.
 
@@ -70,13 +70,13 @@ The supplied DESIGN.md and HTML disagree on palette and corners; proposed preced
 
 ## 7. Content and migration
 
-Migrate Portio's six home projects only after verification: Harper, Dudo, Portio, Invoice Generator, Finger Print Matcher, Avalon Logo Design. Review legacy about content separately. Do not treat detailed employment descriptions or metrics from generated design copy as verified facts. There are no posts observed in Portio; do not invent a writing history. Draft templates are authoring aids, not launch content.
+Migrate Portio's six home projects only after verification: Harper, Dudo, Portio, Invoice Generator, Finger Print Matcher, Avalon Logo Design. Review legacy about content separately. Do not treat detailed employment descriptions or metrics from generated design copy as verified facts. There are no posts observed in Portio; do not invent a content history. Draft templates are authoring aids, not launch content.
 
 ## 8. Release acceptance
 
 1. Owner approves content, design decisions, production domain, license/asset rights, and stack.
 2. Fresh install/check/build passes; published and excluded content is tested across all output surfaces.
-3. At least one approved project case study is complete; writing may launch with a genuine empty state.
+3. At least one approved project case study is complete; content may launch with a genuine empty state.
 4. All required routes/metadata work, no placeholder claims/links or broken images, link/keyboard/accessibility/performance checks completed.
 5. Pages preview passes direct URL refresh, unknown-URL 404, local asset, header, and responsive checks.
 6. Production domain, canonical URLs, redirects from any verified old paths, and rollback procedure are validated before traffic cutover.

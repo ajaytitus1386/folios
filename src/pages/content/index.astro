@@ -1,22 +1,22 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
-import PostList from "../../components/PostList.astro";
+import ContentList from "../../components/ContentList.astro";
 import { getVisiblePosts } from "../../lib/content";
 
 const posts = await getVisiblePosts();
 ---
 
 <BaseLayout
-  title="Writing"
-  description="Notes on interfaces, systems, and the work behind them."
+  title="Content"
+  description="Videos, posts, and notes from other platforms."
 >
   <section class="page-header">
     <div class="container">
       <SectionHeading
-        eyebrow="Archive / Writing"
+        eyebrow="Archive / Content"
         title="Field notes."
-        description="Original writing stored as local MDX. Drafts and future-dated posts stay out of production builds."
+        description="Videos, posts, and notes from other platforms, with short write-ups collected here."
       />
     </div>
   </section>
@@ -24,10 +24,10 @@ const posts = await getVisiblePosts();
   <section class="section">
     <div class="container">
       {posts.length > 0 ? (
-        <PostList posts={posts} />
+        <ContentList posts={posts} />
       ) : (
         <p class="empty-state">
-          No published posts yet. Add an MDX file in{" "}
+          No published content yet. Add an MDX file in{" "}
           <code>src/content/posts/</code> and set <code>draft: false</code>.
         </p>
       )}

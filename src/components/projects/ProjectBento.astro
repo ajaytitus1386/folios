@@ -1,0 +1,534 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { ArrowUpRight, Eye } from "@lucide/astro";
+import bentoPlaceholder from "../../assets/projects/bento-placeholder.webp";
+import { projectPath } from "../../lib/routes";
+import type { ProjectEntry } from "../../lib/content";
+
+interface Props {
+  projects: ProjectEntry[];
+}
+
+const { projects } = Astro.props;
+
+type Slide = {
+  src: ImageMetadata;
+  alt: string;
+};
+
+const sharedSlide: Slide = { src: bentoPlaceholder, alt: "" };
+
+const mediaSizes = {
+  feature: "(min-width: 64rem) 66vw, 100vw",
+  standard: "(min-width: 64rem) 33vw, (min-width: 48rem) 50vw, 100vw",
+};
+
+const chipLimit: Record<string, number> = {
+  feature: 5,
+  standard: 3,
+};
+---
+
+<div class="bento" data-project-bento>
+  {
+    projects.map((project) => {
+      const { data } = project;
+      const href = projectPath(project.id);
+      const visibleStack = data.stack.slice(0, chipLimit[data.bento]);
+      const slides: Slide[] =
+        data.gallery.length > 0 ? data.gallery : [sharedSlide];
+
+      return (
+        <article
+          class:list={[
+            "bento-card",
+            `bento-card--${data.bento}`,
+            `bento-card--accent-${data.accent}`,
+          ]}
+        >
+          <a class="bento-media" href={href} tabindex="-1" aria-hidden="true">
+            <div
+              class="bento-slides"
+              data-bento-slideshow
+              data-slide-count={slides.length}
+            >
+              {slides.map((slide, index) => (
+                <div
+                  class:list={[
+                    "bento-slide",
+                    index === 0 && "is-active",
+                  ]}
+                  data-slide
+                >
+                  <Image
+                    src={slide.src}
+                    alt={slide.alt}
+                    widths={[480, 720, 1080, 1440]}
+                    sizes={mediaSizes[data.bento]}
+                    quality={80}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              ))}
+            </div>
+          </a>
+
+          <div class="bento-content">
+            <div class="bento-meta">
+              <span class="bento-category">{data.category ?? "Project"}</span>
+              {data.descriptor && (
+                <span class="bento-descriptor">{data.descriptor}</span>
+              )}
+            </div>
+
+            <div class="bento-main">
+              <h3 class="bento-title">
+                <a href={href}>{data.title}</a>
+              </h3>
+              <p class="bento-description">{data.description}</p>
+
+              <ul class="bento-stack" aria-label={`${data.title} stack`}>
+                {visibleStack.map((item) => <li>{item}</li>)}
+                {data.stack.length > visibleStack.length && (
+                  <li class="bento-stack__more">
+                    +{data.stack.length - visibleStack.length}
+                  </li>
+                )}
+              </ul>
+            </div>
+
+            <div class="bento-footer">
+              <a
+                class="bento-inspect"
+                href={href}
+                aria-label={`Inspect ${data.title} case study`}
+              >
+                <Eye size={13} stroke-width={1.8} aria-hidden="true" />
+                <span>Inspect</span>
+              </a>
+
+              {data.liveUrl && (
+                <a
+                  class="bento-live"
+                  href={data.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${data.title} live site (opens in a new tab)`}
+                >
+                  <span>Live</span>
+                  <ArrowUpRight size={13} stroke-width={1.8} aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      );
+    })
+  }
+</div>
+
+<script>
+  const slideshowDelay = 5600;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function setupSlideshow(root: HTMLElement) {
+    if (root.dataset.slideshowReady === "true") return;
+
+    const slides = [...root.querySelectorAll<HTMLElement>("[data-slide]")];
+    if (slides.length < 2) return;
+
+    root.dataset.slideshowReady = "true";
+
+    const card = root.closest<HTMLElement>(".bento-card") ?? root;
+    let active = 0;
+    let timer: number | undefined;
+    let visible = false;
+    let paused = false;
+
+    const advance = () => {
+      const next = (active + 1) % slides.length;
+      slides[active].classList.remove("is-active");
+      slides[next].classList.add("is-active");
+      active = next;
+    };
+
+    const start = () => {
+      if (!visible || paused || reducedMotion.matches || timer !== undefined) {
+        return;
+      }
+      timer = window.setInterval(advance, slideshowDelay);
+    };
+
+    const stop = () => {
+      if (timer === undefined) return;
+      window.clearInterval(timer);
+      timer = undefined;
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        visible = entry.isIntersecting;
+        if (visible) start();
+        else stop();
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(card);
+
+    card.addEventListener("pointerenter", () => {
+      paused = true;
+      stop();
+    });
+    card.addEventListener("pointerleave", () => {
+      paused = false;
+      start();
+    });
+    card.addEventListener("focusin", () => {
+      paused = true;
+      stop();
+    });
+    card.addEventListener("focusout", () => {
+      paused = false;
+      start();
+    });
+  }
+
+  function initSlideshows() {
+    document
+      .querySelectorAll<HTMLElement>("[data-bento-slideshow]")
+      .forEach(setupSlideshow);
+  }
+
+  initSlideshows();
+  document.addEventListener("astro:page-load", initSlideshows);
+</script>
+
+<style>
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.85rem, 1.4vw, 1.15rem);
+    align-items: stretch;
+  }
+
+  .bento-card {
+    --card-accent: var(--color-accent);
+    --card-border: rgb(149 251 255 / 32%);
+    --card-soft: rgb(149 251 255 / 8%);
+    --card-bg-rgb: 16 22 29;
+    --card-bg: rgb(var(--card-bg-rgb));
+
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 25rem;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--radius-lg);
+    background: var(--card-bg);
+    isolation: isolate;
+    transition: border-color var(--duration-base) var(--ease-standard);
+  }
+
+  .bento-card:hover,
+  .bento-card:focus-within {
+    border-color: var(--card-border);
+  }
+
+  .bento-card::after {
+    position: absolute;
+    z-index: 1;
+    inset: 30% 0 0;
+    background: linear-gradient(
+      180deg,
+      rgb(var(--card-bg-rgb) / 0%) 0%,
+      rgb(var(--card-bg-rgb) / 52%) 20%,
+      rgb(var(--card-bg-rgb) / 92%) 55%,
+      var(--card-bg) 100%
+    );
+    content: "";
+    pointer-events: none;
+  }
+
+  .bento-card--feature {
+    grid-column: span 2;
+    min-height: 27rem;
+  }
+
+  .bento-card--standard {
+    grid-column: span 1;
+  }
+
+  .bento-card--accent-teal {
+    --card-accent: var(--color-accent-strong);
+    --card-border: rgb(92 225 230 / 34%);
+    --card-soft: rgb(92 225 230 / 8%);
+  }
+
+  .bento-card--accent-amber {
+    --card-accent: var(--color-amber);
+    --card-border: rgb(255 183 122 / 36%);
+    --card-soft: rgb(255 183 122 / 9%);
+  }
+
+  .bento-card--accent-bone {
+    --card-accent: var(--body-projects);
+    --card-border: rgb(198 213 149 / 36%);
+    --card-soft: rgb(198 213 149 / 9%);
+  }
+
+  .bento-card--accent-coral {
+    --card-accent: var(--color-danger);
+    --card-border: rgb(255 180 171 / 38%);
+    --card-soft: rgb(255 180 171 / 9%);
+  }
+
+  .bento-media {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    background: var(--color-canvas-deep);
+  }
+
+  .bento-slides {
+    position: absolute;
+    inset: 0;
+  }
+
+  .bento-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1000ms var(--ease-standard);
+  }
+
+  .bento-slide.is-active {
+    opacity: 1;
+  }
+
+  .bento-slide :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .bento-media::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgb(8 12 18 / 16%) 0%,
+      transparent 28%,
+      transparent 100%
+    );
+    content: "";
+    pointer-events: none;
+  }
+
+  .bento-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    min-height: 14.5rem;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(1.05rem, 1.5vw, 1.35rem);
+  }
+
+  .bento-card--feature .bento-content {
+    padding: clamp(1.25rem, 2vw, 1.75rem);
+  }
+
+  .bento-meta {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .bento-category {
+    color: var(--card-accent);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    line-height: 1.35;
+    text-shadow: 0 1px 12px rgb(0 0 0 / 55%);
+    text-transform: uppercase;
+  }
+
+  .bento-card--feature .bento-category {
+    padding: 0.24rem 0.52rem;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-sm);
+    background: var(--card-soft);
+  }
+
+  .bento-descriptor {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    line-height: 1.35;
+    opacity: 0.68;
+    text-align: right;
+    text-shadow: 0 1px 12px rgb(0 0 0 / 55%);
+    text-transform: uppercase;
+  }
+
+  .bento-main {
+    margin-block-start: var(--space-4);
+  }
+
+  .bento-title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .bento-card--feature .bento-title {
+    font-size: clamp(1.7rem, 2.6vw, 2.15rem);
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  .bento-title a {
+    text-decoration: none;
+  }
+
+  .bento-title a:hover {
+    color: var(--card-accent);
+  }
+
+  .bento-description {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    margin: var(--space-2) 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.76rem;
+    line-height: 1.62;
+    text-wrap: pretty;
+  }
+
+  .bento-card--feature .bento-description {
+    max-width: 62ch;
+    font-size: 0.82rem;
+  }
+
+  .bento-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    padding: 0;
+    margin: var(--space-3) 0 0;
+    list-style: none;
+  }
+
+  .bento-stack li {
+    padding: 0.15rem 0.4rem;
+    border: 1px solid var(--color-border-soft);
+    border-radius: 3px;
+    background: rgb(16 20 25 / 68%);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    line-height: 1.55;
+    white-space: nowrap;
+  }
+
+  .bento-stack .bento-stack__more {
+    border-color: var(--card-border);
+    color: var(--card-accent);
+  }
+
+  .bento-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-block-start: auto;
+    padding-block-start: var(--space-3);
+    border-top: 1px solid var(--color-border-soft);
+  }
+
+  .bento-inspect,
+  .bento-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .bento-inspect:hover {
+    color: var(--color-text);
+  }
+
+  .bento-live {
+    margin-inline-start: auto;
+    color: var(--card-accent);
+  }
+
+  .bento-live:hover {
+    color: var(--color-text);
+  }
+
+  @media (max-width: 64rem) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bento-card--feature {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .bento {
+      grid-template-columns: 1fr;
+    }
+
+    .bento-card--feature,
+    .bento-card--standard {
+      grid-column: 1 / -1;
+    }
+
+    .bento-card--feature {
+      min-height: 25rem;
+    }
+
+    .bento-card--standard {
+      min-height: 23rem;
+    }
+
+    .bento-description {
+      display: block;
+      overflow: visible;
+      -webkit-line-clamp: unset;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bento-slide {
+      transition: none;
+    }
+  }
+</style>

@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
-import Tag from "../components/Tag.astro";
+import { ArrowUpRight } from "@lucide/astro";
+import PlatformIcon from "../components/PlatformIcon.astro";
 import { formatDate } from "../lib/format";
+import { contentPlatformCta } from "../lib/platforms";
 import type { PostEntry } from "../lib/content";
 
 interface Props {
@@ -16,12 +18,12 @@ const { data } = post;
   <article class="post">
     <header class="container post-header">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/posts/">Writing</a>
+        <a href="/content/">Content</a>
         <span aria-hidden="true">/</span>
         <span>{data.title}</span>
       </nav>
 
-      <p class="eyebrow">Field note / {formatDate(data.publishedAt)}</p>
+      <p class="eyebrow">Content / {formatDate(data.publishedAt)}</p>
       <h1>{data.title}</h1>
       <p class="post-summary">{data.description}</p>
 
@@ -37,9 +39,17 @@ const { data } = post;
         {data.draft && <span class="draft-badge">Draft</span>}
       </div>
 
-      <div class="post-tags">
-        {data.tags.map((tag) => <Tag label={tag} />)}
-      </div>
+      <a
+        class="post-source"
+        href={data.externalUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${contentPlatformCta[data.platform]} — ${data.title} (opens in a new tab)`}
+      >
+        <PlatformIcon platform={data.platform} size={14} />
+        <span>{contentPlatformCta[data.platform]}</span>
+        <ArrowUpRight size={13} stroke-width={1.8} aria-hidden="true" />
+      </a>
     </header>
 
     <div class="container post-content">
@@ -108,11 +118,19 @@ const { data } = post;
     font-size: 0.62rem;
   }
 
-  .post-tags {
-    display: flex;
-    gap: var(--space-2);
-    flex-wrap: wrap;
-    margin-block-start: var(--space-4);
+  .post-source {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-block-start: var(--space-5);
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-decoration: none;
+  }
+
+  .post-source:hover {
+    color: var(--color-accent-strong);
   }
 
   .post-content {

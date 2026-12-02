@@ -1,0 +1,37 @@
+---
+import { icons } from "@iconify-json/mdi";
+import type { SocialIconName } from "../data/site";
+
+interface Props {
+  name: SocialIconName;
+  size?: number;
+}
+
+const { name, size = 16 } = Astro.props;
+const icon = icons.icons[name];
+
+if (!icon) {
+  throw new Error(`Unknown Material Design icon: ${name}`);
+}
+
+const width = icon.width ?? icons.width ?? 24;
+const height = icon.height ?? icons.height ?? 24;
+---
+
+<svg
+  class="social-icon"
+  width={size}
+  height={size}
+  viewBox={`0 0 ${width} ${height}`}
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"
+  set:html={icon.body}
+/>
+
+<style>
+  .social-icon {
+    display: block;
+    flex: none;
+  }
+</style>

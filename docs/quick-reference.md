@@ -23,11 +23,13 @@ Use `npm run build` before committing content or component changes.
 | Add a component used inside MDX | `src/components/mdx/` |
 | Add a UI icon | `@lucide/astro`; see [icons](icons.md) |
 | Add the optional solar-system hero | `src/components/hero/` |
+| Build or restyle the experience timeline | `src/components/experience/ExperienceTimeline.astro` |
 | Add the optional radio player | `src/components/radio/` and `src/scripts/radio.ts` |
 | Add a page or route | `src/pages/` |
 | Add a shared page shell | `src/layouts/` |
 | Add site identity, nav, contact, feature flags | `src/data/site.ts` |
 | Add verified work history | `src/data/experience.ts` |
+| Add education and skill groups | `src/data/about.ts` |
 | Configure the optional solar hero | `src/data/hero.ts` |
 | Change the whole solar-system scale | `--solar-scale` in `src/styles/tokens.css` |
 | Configure the optional radio stations | `src/data/radio.ts` |
@@ -36,7 +38,7 @@ Use `npm run build` before committing content or component changes.
 | Style rendered MDX | `src/styles/prose.css` |
 | Add local fonts | `public/fonts/` + `src/styles/fonts.css` |
 | Add a project | `src/content/projects/<name>.mdx` |
-| Add a post | `src/content/posts/<name>.mdx` |
+| Add a content entry | `src/content/posts/<name>.mdx` |
 | Change publication/sort rules | `src/lib/content.ts` |
 | Change metadata fields | `src/content.config.ts` |
 | Change production URL metadata | `astro.config.mjs` + `src/data/site.ts` |
@@ -172,7 +174,7 @@ order: 100
 ---
 ```
 
-Optional fields: `cover`, `coverAlt`, `year`, `liveUrl`, `repoUrl`. Only add `liveUrl` or `repoUrl` when the link works and uses HTTPS. If you add `cover`, `coverAlt` is required.
+Optional fields: `cover`, `coverAlt`, `year`, `liveUrl`, `repoUrl`, `category`, `descriptor`, `bento`, `accent`, `gallery`. Only add `liveUrl` or `repoUrl` when the link works and uses HTTPS. If you add `cover`, `coverAlt` is required. Use `bento` (`feature` or `standard`) and `accent` (`cyan`, `teal`, `amber`, `bone`, or `coral`) to shape its homepage tile.
 
 5. Run `npm run dev`; the draft appears with a Draft badge.
 6. Replace the template body with the real case study.
@@ -181,29 +183,36 @@ Optional fields: `cover`, `coverAlt`, `year`, `liveUrl`, `repoUrl`. Only add `li
 
 The filename becomes the URL: `/projects/<kebab-case>/`. Do not add a `slug` frontmatter field. If you rename a published file, add a redirect in `public/_redirects`.
 
-`featured: true` adds it to the homepage. `order` sorts it; lower numbers appear first.
+`featured: true` adds it to the homepage bento. `order` sorts it; lower numbers appear first. The first featured project should use `bento: feature` so it spans two of the three homepage columns.
 
-## Add a post
+## Add a content entry
+
+Content highlights videos and posts published elsewhere, with a short write-up stored locally.
 
 1. Copy `docs/templates/post.mdx` to `src/content/posts/<kebab-case>.mdx`.
 2. Keep `draft: true` while editing.
-3. Use a real quoted date:
+3. Use a real quoted date, an external HTTPS URL, and the matching platform:
 
 ```yaml
 ---
-title: "Post title"
-description: "A useful summary of the article."
+title: "Content title"
+description: "A useful summary of the post or video."
 draft: true
-tags: ["astro", "interfaces"]
 publishedAt: "2026-11-09"
+platform: youtube # youtube | linkedin | website
+externalUrl: "https://www.youtube.com/watch?v=..."
+cover: ./content-title/thumbnail.webp
+coverAlt: "Describe the thumbnail"
 ---
 ```
 
-4. Store article images under `src/content/posts/<kebab-case>/`.
-5. Run `npm run dev` to preview `/posts/<kebab-case>/`.
+4. Store images under `src/content/posts/<kebab-case>/`.
+5. Run `npm run dev` to preview `/content/<kebab-case>/`.
 6. Set `draft: false` and run `npm run check` and `npm run build`.
 
-Posts sort newest first. A future `publishedAt` is excluded from production even when `draft: false`. Use `updatedAt` for a later correction; do not silently rewrite the publication date.
+The homepage shows the three newest entries. Each row displays the date, title, summary, platform CTA, and a thumbnail; tags are not shown. `cover` supplies the thumbnail and falls back to a platform icon when absent. `externalUrl` opens in a new tab, while the title links to the local write-up. The detail page repeats the external CTA.
+
+Content sorts newest first. A future `publishedAt` is excluded from production even when `draft: false`. Use `updatedAt` for a later correction; do not silently rewrite the publication date.
 
 ## Images
 
@@ -214,7 +223,7 @@ Posts sort newest first. A future `publishedAt` is excluded from production even
 ![Meaningful alt text](./project-name/diagram.webp)
 ```
 
-- Use frontmatter `cover` for a project/post card; add `coverAlt`.
+- Use frontmatter `cover` for a project card or content thumbnail; add `coverAlt`.
 - Use `public/` only for stable assets such as the favicon, social image, fonts, and headers.
 - Do not use remote image URLs in content.
 
@@ -224,17 +233,71 @@ Posts sort newest first. A future `publishedAt` is excluded from production even
 
 - Name, title, description, intro, about copy.
 - Production URL placeholder.
-- Email and social links.
+- Email and social links, including each link's `icon` and `accent`.
 - Primary navigation.
 - `features.solarSystem` and `features.radio`.
 
 Keep the URL identical in `src/data/site.ts` and `astro.config.mjs`.
 
-`src/data/experience.ts` owns verified roles. Add only facts you can support; no inferred metrics or generated descriptions.
+### Contact links
+
+`site.social` drives the contact card. Each entry has a label, URL, `icon`, and `accent`:
+
+| Platform | Icon | Accent |
+| --- | --- | --- |
+| GitHub | `github` | `bone` |
+| LinkedIn | `linkedin` | `teal` |
+| Dribbble | `dribbble` | `coral` |
+
+The matching classes live in `src/pages/index.astro` (`contact-link--bone`, `contact-link--teal`, `contact-link--coral`). Brand icons come from `SocialIcon.astro`. The footer intentionally filters `site.social` to GitHub only; update the filter in `src/components/SiteFooter.astro` if that changes.
+
+`src/data/experience.ts` owns the work timeline: role, organization, location, dates, summary, expandable highlights, and stack chips. Keep entries newest-first and omit education, which lives in `src/data/about.ts`. Add only facts you can support; the current summaries and metrics are drafted from the design reference and still need owner verification.
 
 `src/data/hero.ts` owns the four optional solar bodies. Keep each `href` pointed at a real section or page.
 
 `src/data/radio.ts` owns the optional API base, tags, and curated station list. Do not enable `features.radio` until the stations, fallback URLs, attribution, and privacy notice are approved.
+
+## Experience timeline
+
+`src/components/experience/ExperienceTimeline.astro` renders the newest-first roles from `src/data/experience.ts`. A small scroll listener fills the left rail through `--timeline-progress` and marks nodes active as cards enter view. Each card uses a native `<details>` element for its extended bullet list, with a height/opacity transition on open and close. The newest role is open by default, and reduced-motion visitors get the fully drawn rail plus instant toggles.
+
+Add an optional `link: { label, href }` to a role to show a small external-link button beside the organization. Education stays in the About section and `src/data/about.ts`. The native details fallback still opens and closes without JavaScript.
+
+## Projects bento
+
+`src/components/projects/ProjectBento.astro` renders the homepage tiles from featured project MDX. Tile size and accent come from each project's `bento` and `accent` fields; `category` and `descriptor` supply the two top-row labels. The layout is three columns at desktop: one `feature` tile spans two columns, and every `standard` tile is 1x1.
+
+The card media is a full-bleed background slideshow. Copy sits in the lower foreground with a transparent-to-solid gradient. With no gallery, every tile uses the shared `src/assets/projects/bento-placeholder.webp` (4:3), loaded lazily. Add images to a project's `gallery` array to replace it:
+
+```yaml
+gallery:
+  - src: "./canvex/slide-01.webp"
+    alt: "Canvex workspace showing a drawing canvas"
+  - src: "./canvex/slide-02.webp"
+    alt: "Canvex tool palette and layer controls"
+```
+
+Relative paths resolve beside the MDX file. The first slide is what renders without JavaScript; the remaining slides lazy-load. The slideshow crossfades every 5.6 seconds, pauses on hover/focus, and does not auto-advance under reduced motion. `cover` remains the archive and detail-page image.
+
+The footer always has `Inspect` (case study). `Live` only appears when that project has a `liveUrl`; add one to show the second CTA.
+
+The bento intentionally omits draft and status chrome. The five current entries (`canvex`, `harper`, `dudo`, `screendle`, `folio`) are lorem-ipsum drafts and stay out of production builds until `draft: false` is set. The archive at `/projects/` keeps using `ProjectGrid.astro` and still marks drafts.
+
+### Change a card's accent
+
+Set `accent` in that project's MDX. The values map to existing design tokens in `ProjectBento.astro`:
+
+| Value | Token | Color |
+| --- | --- | --- |
+| `cyan` | `--color-accent` | `#95fbff` |
+| `teal` | `--color-accent-strong` | `#5ce1e6` |
+| `amber` | `--color-amber` | `#ffb77a` |
+| `bone` | `--body-projects` | `#c6d595` |
+| `coral` | `--color-danger` | `#ffb4ab` |
+
+Current assignments: Canvex `cyan`, Harper `amber`, Dudo `bone`, Screendle `coral`, Folio `teal`.
+
+To add another token-backed accent, add its name to the `accent` enum in `src/content.config.ts`, add a `.bento-card--accent-<name>` block in `ProjectBento.astro` with `--card-accent`, `--card-border`, and `--card-soft`, then set `accent: <name>` in the MDX.
 
 ## Add a page
 
@@ -245,14 +308,14 @@ Keep the URL identical in `src/data/site.ts` and `astro.config.mjs`.
 5. Add the page link to `public/_redirects` only if it replaces an old public URL.
 6. Run `npm run check` and `npm run build`.
 
-Dynamic content routes live in `src/pages/projects/[...id].astro` and `src/pages/posts/[...id].astro`. They generate pages from the content collections; do not create a file per route.
+Dynamic content routes live in `src/pages/projects/[...id].astro` and `src/pages/content/[...id].astro`. They generate pages from the content collections; do not create a file per route.
 
 ## Publication rules
 
 - `draft: true` is the safe default.
-- Drafts appear in `npm run dev` with a Draft badge.
+- Drafts appear in `npm run dev`; archive cards carry a Draft badge while the homepage bento omits it.
 - Production builds include only `draft: false`.
-- Posts also require `publishedAt <= build time`.
+- Content entries also require `publishedAt <= build time`.
 - The same predicate drives indexes, detail routes, homepage cards, RSS, and sitemap.
 - Change the policy in `src/lib/content.ts`, not in individual pages.
 
@@ -262,7 +325,7 @@ Dynamic content routes live in `src/pages/projects/[...id].astro` and `src/pages
 
 ### Solar-system hero
 
-About is the central star; Experience, Projects, Writing, and Contact orbit outward. Orbit lines are static SVG, bodies move with CSS motion paths, and there is no client JavaScript. Edit positions, speeds, phases, labels, and links in `src/data/hero.ts`.
+About is the central star; Experience, Projects, Content, and Contact orbit outward. Orbit lines are static SVG, bodies move with CSS motion paths, and there is no client JavaScript. Edit positions, speeds, phases, labels, and links in `src/data/hero.ts`.
 
 Each body has a palette-derived material color and surface treatment. Directional shading rotates with the orbit so the dark side faces outward; the binary nodes share one shade calculation. Experience is a binary pair: two probe-sized copper nodes connected by a faint cyan tether, spinning locally while its center follows the solar orbit. Orbits use individual tilt angles, including near-vertical planes. The component pauses the body and binary spin on hover/focus, shows only one name tag in a top layer above all bodies, uses a labeled grid on touch/small screens, and switches to static positions for reduced motion.
 

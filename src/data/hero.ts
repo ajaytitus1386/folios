@@ -66,12 +66,12 @@ export const heroBodies: HeroBody[] = [
     },
   },
   {
-    id: "writing",
-    label: "Writing",
-    href: "/#writing",
+    id: "content",
+    label: "Content",
+    href: "/#content",
     kind: "moon",
     size: "sm",
-    description: "Notes and articles",
+    description: "Videos, posts, and notes",
     orbit: {
       rx: 30,
       ry: 20,

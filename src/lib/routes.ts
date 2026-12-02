@@ -4,8 +4,8 @@ export function projectPath(id: string): string {
   return `/projects/${id}/`;
 }
 
-export function postPath(id: string): string {
-  return `/posts/${id}/`;
+export function contentPath(id: string): string {
+  return `/content/${id}/`;
 }
 
 export function assertContentId(id: string): void {

@@ -10,6 +10,7 @@ A static, independently maintainable rebuild of Ajay Titus's Portio portfolio, d
 
 - [Quick reference](docs/quick-reference.md)
 - [Icon usage](docs/icons.md)
+- [Radio plan](docs/radio-plan.md)
 - [Hero solar system tweak guide](docs/hero-solar-system.md)
 - [Product requirements](docs/PRD.md)
 - [Implementation plan](docs/implementation-plan.md)
@@ -38,4 +39,4 @@ A static, independently maintainable rebuild of Ajay Titus's Portio portfolio, d
 
 ## Next implementation step
 
-Use [docs/quick-reference.md](docs/quick-reference.md) for day-to-day edits. Replace the sample draft content with approved projects/posts, verify the site identity and contact details in `src/data/site.ts`, add local licensed fonts, and implement the full visual design against the supplied reference. Keep the proposed solar-system hero and radio player behind feature flags until the baseline is reviewed.
+Use [docs/quick-reference.md](docs/quick-reference.md) for day-to-day edits. Replace the sample draft content with approved projects and content entries, verify the site identity and contact details in `src/data/site.ts`, add local licensed fonts, and implement the full visual design against the supplied reference. Keep the proposed solar-system hero and radio player behind feature flags until the baseline is reviewed.

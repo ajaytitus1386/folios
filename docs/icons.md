@@ -1,12 +1,13 @@
 # Icons
 
-The project uses the official **Lucide Astro** package:
+The project uses two local icon sources:
 
 ```text
-@lucide/astro
+@lucide/astro        # interface icons
+@iconify-json/mdi    # brand marks for GitHub, LinkedIn, and Dribbble
 ```
 
-It renders icons as inline Astro SVG components. Icons are tree-shaken, use `currentColor`, and require no React, Tailwind, icon font, runtime API, or CDN.
+Lucide renders inline Astro SVG components. Brand marks are read from the local Material Design Icons JSON at build time and rendered by `src/components/SocialIcon.astro`. Both use `currentColor` and require no React, Tailwind, icon font, runtime Iconify API, or CDN.
 
 ## Import and use
 
@@ -82,10 +83,24 @@ import { ChevronDown, ArrowUpRight } from "@lucide/astro";
 
 Avoid dynamic string lookup unless you deliberately build a small explicit map. Never render an icon name from user input.
 
-## If you need multiple icon families
+## Brand icons
 
-The current setup is intentionally one family. If a future need requires multiple sets, `astro-icon` with local Iconify JSON packages is the next option. Do not add a runtime Iconify API or icon web font for this static site.
+`src/components/SocialIcon.astro` renders GitHub, LinkedIn, and Dribbble marks from `@iconify-json/mdi`:
+
+```astro
+---
+import SocialIcon from "../components/SocialIcon.astro";
+---
+
+<SocialIcon name="github" size={16} />
+```
+
+The `name` prop is limited to `github`, `linkedin`, or `dribbble`. Icons inherit `currentColor`, so the surrounding link controls the color.
+
+## If you need another icon family
+
+Prefer Lucide for new interface icons. If a brand mark is missing, add the needed local Iconify JSON package and map it through a small component like `SocialIcon.astro`. Do not add a runtime Iconify API or icon web font for this static site.
 
 ## License
 
-Lucide is ISC-licensed. The installed package includes its license notice.
+Lucide is ISC-licensed. Material Design Icons are Apache-2.0 licensed. The installed packages include their license notices.

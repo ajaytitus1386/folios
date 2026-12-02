@@ -23,12 +23,12 @@
   --body-experience: #d37b20;
   --body-experience-hi: #ffd6a6;
   --body-experience-lo: #4b2706;
-  --body-projects: #5ce1e6;
-  --body-projects-hi: #d8feff;
-  --body-projects-lo: #0a6266;
-  --body-writing: #c6d595;
-  --body-writing-hi: #f5ffd8;
-  --body-writing-lo: #47512b;
+  --body-projects: #c6d595;
+  --body-projects-hi: #c6d595;
+  --body-projects-lo: #47512b;
+  --body-content: #c6d595;
+  --body-content-hi: #f5ffd8;
+  --body-content-lo: #47512b;
   --body-contact: #ffb77a;
   --body-contact-hi: #fff1df;
   --body-contact-lo: #6b3309;

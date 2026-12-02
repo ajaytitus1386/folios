@@ -9,15 +9,13 @@ import ButtonLink from "../components/ButtonLink.astro";
 >
   <section class="not-found">
     <div class="container">
-      <p class="eyebrow">Error / 404</p>
+      <p class="eyebrow">Error // 404</p>
       <h1>Signal lost.</h1>
       <p class="muted">
-        The requested route does not exist. It may have moved, or the transmission
-        was never published.
+        The requested route does not exist.
       </p>
       <div class="actions">
         <ButtonLink href="/">Return home</ButtonLink>
-        <ButtonLink href="/projects/" variant="secondary">Browse projects</ButtonLink>
       </div>
     </div>
   </section>
@@ -26,7 +24,7 @@ import ButtonLink from "../components/ButtonLink.astro";
 <style>
   .not-found {
     display: grid;
-    min-height: 60vh;
+    min-height: 80vh;
     align-items: center;
     padding-block: var(--space-16);
   }
