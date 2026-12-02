@@ -1,32 +1,32 @@
 # Cloudflare Pages deployment plan
 
-Status: implementation checklist. The Astro baseline builds into `dist/` locally, but no Pages project, remote, domain, or deployment has been created.
+Status: deployed on 2026-12-02. The Astro baseline builds into `dist/` and is served by Cloudflare Workers static assets, with Git-integrated builds on every push to `main`. Production URL: <https://folios.ajaytitus1386.workers.dev>.
 
 ## Static hosting boundary
 
-Use Astro static output (`output: 'static'`) and upload/serve `dist/`. Do not add `@astrojs/cloudflare`, Pages Functions, a Workers server, or `wrangler` configuration solely to host static files. Current guidance may recommend Workers for new projects; Pages remains the explicitly requested target and is documented for this workflow.
+Use Astro static output (`output: 'static'`) and let Cloudflare serve the generated `dist/`. Cloudflare now recommends Workers with static assets for new projects, and the dashboard's "Connect to Git" flow creates a Worker even for a purely static site. No adapter, Pages Functions, server runtime, or database is required.
 
 ## Current build contract
 
 1. Compatible Astro/MDX/check packages are installed and `package-lock.json` is committed.
-2. `.node-version` pins `24.19.0` locally. Verify that version is available in the Pages build image before the first deployment.
+2. `.node-version` pins `24.19.0`, and the first Cloudflare build accepted it via the Pages/Workers build image.
 3. `package.json` declares matching engines for developer feedback, but Pages v3 does not select Node from engines. A numeric `NODE_VERSION` setting is an alternative; keep any duplicate pin consistent.
 4. `dev`, `check`, `build`, and `preview` scripts exist. `build` runs `astro check` before `astro build`.
 5. Run `npm ci`, `npm run check`, and `npm run build` on a clean clone before deploying. Dependencies need registry access at installation; production content/fonts/images must not be fetched from remote services during the build.
 
-## Git-integrated Pages settings
+## Git-integrated build settings
 
 | Setting | Value |
 | --- | --- |
-| Git repository | New independent folios repository; remote provider/name to be confirmed |
+| Git repository | `ajaytitus1386/folios` |
 | Production branch | `main` |
-| Root directory | Repository root (blank or `/` in the dashboard), **not** `folios` if this folder is the Git repository root |
+| Root directory | Repository root (blank or `/`), **not** `folios` |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
-| Node | Numeric version matching the committed pin |
+| Node | `.node-version` pins `24.19.0`; no dashboard override needed |
 | Application secrets | None required for static content |
 
-If the owner instead chooses a parent repository, the root-directory setting changes to `folios`; do not assume that structure now. Ensure installation uses the committed npm lockfile. Confirm Pages install behavior with build logs rather than adding a second unneeded package manager.
+Pull requests receive Cloudflare preview deployments. Keep previews out of search results and treat the `workers.dev` hostname as a preview/initial origin until a custom domain is attached.
 
 ## Routes and error handling
 
@@ -37,7 +37,7 @@ If the owner instead chooses a parent repository, the root-directory setting cha
 
 ## Domain, metadata, and previews
 
-The production domain is not yet confirmed. Configure Astro's `site` with the approved origin so canonical, sitemap, feed, and social URLs are absolute and consistent. Preview deployment hostnames are not production canonical origins. Ensure previews are not indexed (use appropriate preview-only robots headers or deployment access restrictions), without accidentally blocking production.
+Production currently uses `https://folios.ajaytitus1386.workers.dev`; `astro.config.mjs` and `src/data/site.ts` are set to that origin so canonical, sitemap, feed, and social URLs are absolute and consistent. Attach a custom domain in Cloudflare before treating the site as final, then update both origins together. Preview deployment hostnames are not production canonical origins; keep previews out of search results without blocking production.
 
 ## Assets and headers
 

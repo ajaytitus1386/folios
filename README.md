@@ -4,7 +4,7 @@ A static, independently maintainable rebuild of Ajay Titus's Portio portfolio, d
 
 ## Current status
 
-**Runnable static baseline.** The repository now contains an Astro application with MDX content collections, typed publication rules, shared layouts/components, local Space Grotesk and JetBrains Mono variable fonts, token-based styles, a real 404, RSS, sitemap, and a lockfile. No remote, CI workflow, or deployment has been created yet. The two optional features remain disabled behind feature flags.
+**Deployed static baseline.** The repository contains an Astro application with MDX content collections, typed publication rules, shared layouts/components, local Space Grotesk and JetBrains Mono variable fonts, token-based styles, a real 404, RSS, sitemap, and a lockfile. It deploys from GitHub through Cloudflare Workers static assets at <https://folios.ajaytitus1386.workers.dev>. The two optional features remain disabled behind feature flags.
 
 ## Start here
 
@@ -31,11 +31,11 @@ A static, independently maintainable rebuild of Ajay Titus's Portio portfolio, d
 
 ## Repository conventions
 
-- Independent Git repository on `main`; use short-lived branches such as `feat/content-foundation` and `docs/content-review`.
+- Independent Git repository on `main`, published at <https://github.com/ajaytitus1386/folios>. Use short-lived branches and pull requests for changes so Cloudflare can build previews.
 - Keep source content, local assets, design references, and implementation documentation in Git.
 - Never commit secrets, generated output, or dependencies. Commit `package-lock.json` when created.
 - Prefer one-purpose changes and ordinary descriptive commits; no mandatory commit tooling.
-- No remote or initial commit has been created automatically. No license is assigned yet; see open decisions before publishing assets/code.
+- No license is assigned yet; see open decisions before publishing assets/code.
 
 ## Next implementation step
 
