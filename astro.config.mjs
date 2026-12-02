@@ -4,7 +4,7 @@ import sitemap from "@astrojs/sitemap";
 
 // Keep this origin synchronized with src/data/site.ts.
 export default defineConfig({
-  site: "https://example.com",
+  site: "https://folios.pages.dev",
   output: "static",
   trailingSlash: "always",
   integrations: [mdx(), sitemap()],

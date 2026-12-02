@@ -23,7 +23,7 @@ export const site = {
   about:
     "I care about clear interfaces, maintainable systems, and the small details that make software feel considered. This site collects selected projects and content.",
   // Replace with the approved production origin. Keep astro.config.mjs in sync.
-  url: "https://ajaytitus.com",
+  url: "https://folios.pages.dev",
   // Verify these contact details before publishing.
   email: "ajaytitus1386@gmail.com",
   social: [
