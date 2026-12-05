@@ -1,51 +1,58 @@
 ---
 title: "Canvex"
-description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet."
-draft: true
-tags: ["canvas", "typescript", "interface"]
-role: "Placeholder role. Replace with your verified contribution."
+description: "A multiplayer whiteboard application designed to encourage daily participation on a collaborative pixel art piece"
+draft: false
+year: 2026
+tags: ["whiteboard", "multiplayer", "realtime", "pixel-art"]
+role: "Primary Designer and Developer"
 status: active
-stack: ["TypeScript", "Canvas", "WebGL", "Design System"]
+stack: ["TypeScript", "Convex", "Vercel", "Pixi.JS"]
 featured: true
 order: 10
-category: "Creative tool"
-descriptor: "Design utility"
+category: "Daily App"
+descriptor: "Team Activity"
 bento: feature
 accent: cyan
 cover: ./canvex/cover.webp
-coverAlt: "Placeholder Canvex cover with a cyan drawing curve on a technical grid."
+coverAlt: "Pixel art piece of Canvex front cover"
+liveUrl: "https://canvex.ajaytitus.com/canvas/m57dqqpwyvax1cp08e9kbvdx6n8jxynq"
 ---
 
 import Callout from "../../components/mdx/Callout.astro";
 
-<Callout tone="amber" title="Placeholder case study">
-  Lorem ipsum and the local cover art are temporary. Replace this with verified
-  scope, approach, and outcomes before setting `draft: false`.
+<Callout tone="amber" title="Can I try this?">
+  Yes! Its free to use. You can visit any canvas without logging in but to paint and make your own, you must login with a Google or Github account. Click [here](https://canvex.ajaytitus.com) to get started. Share your canvas with a friend to get them involved!
 </Callout>
 
-## Context
+## Premise
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sagittis lacus
-vel augue laoreet rutrum faucibus dolor auctor. Nullam quis risus eget urna
-mollis ornare vel eu leo.
+Inspired by the online phenomena of "r/place", a web forum dedicated to pixel art boards where each visitor would paint a few pixels a day to collaborate on large myriads of pixel artwork.
+Individually, no single user can make anything remarkable, but working together consistently reveals a shared masterpiece. The concept resonated with me for two reasons:
+1. Each person is **insignificantly equal** - only capable of painting a few pixels that would be barely noticeable on their own.
+2. Incentivize **consistency** - a single entry is only a few pixels, but repeated visits accumulate enough to make noticeable change.
+
+At its core, it acts like a creative election. Visitors donate their pixels to the artistic efforts others started that resonate with them. The result ends up being a chaotic but beautiful mandela of different cohort's interests. The bigger the cohort, the larger the scale the piece has on the board.
+Interestingly, factions also tend to arise, where users band together to capture space for their own pieces. Fortunately this is usually all in good fun. 
 
 ## Role and scope
 
-Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non
-metus auctor fringilla. Maecenas faucibus mollis interdum.
+My aim was to create a smaller scale version of the r/place phenomenon. Something a small team or group could privately own and contribute to frequently. Thus I wanted the core reasons to remain the same but I adjusted the daily budgets and board scale to make each persons contribution feel meaningful.
+
+A few of my non-negotiable requirements were:
+1. Separated layers by each day: So collaborators could see the journey the board took over its lifetime.
+2. An image drop in tool: The idea of painting a complex piece is tough, much less the idea of multiple people working together on it. The simple solution I came up with was a Stencil. One user would drop an image to make an outline, other users would paint in their pixels with a dedicated tool. No room for mistakes or wasted pixels but you still get the fun of swashing in the color.
+3. Easy to share: Rather than enforce strict authorization, I opted to just go with an "anyone-with-the-link" approach. In practice, most people click this option and ensure the link doesn't get leaked.
+
 
 ## Approach and tradeoffs
 
-Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Aenean
-lacinia bibendum nulla sed consectetur. Vestibulum id ligula porta felis euismod
-semper.
+My only self-imposed constraint on the implementation was that I would use Convex for the backend. This was partially an opportunity and experiment to learn how Convex's realtime systems worked. The rest of the Stack was picked on technologies that online discourse suggested as ideal and my own personal preference of styling libraries.
+A large part of the development was boosted with Agentic tools like Claude Code and my own self built Agentic UI Testing system that was capable of interacting with of a web application to find UI bugs and discrepancies.
 
-## Outcomes
+The whole development took about two weeks of part-time effort:
 
-Etiam porta sem malesuada magna mollis euismod. Morbi leo risus, porta ac
-consectetur ac, vestibulum at eros. Sed posuere consectetur est at lobortis.
+### Week 1
+The initial week was setting up the Convex architecture and core layer system. Over the course of the project, I scaled up the capacity of pixels each whiteboard could support, leading to rippling changes in how the tools and daily budget worked. Balancing the numbers is really the crux of what makes an app like this work and good user feedback really helps with that. 
 
-## Lessons
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vitae elit libero,
-a pharetra augue.
+### Week 2
+This latter half was dedicated mostly to bug fixing and polish the core experience. A lot of the tools like the Image Quantizer ended up being reworked to be more intuitive. This phase also saw the addition of a onboarding walkthrough and a feedback form.
