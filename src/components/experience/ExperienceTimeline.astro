@@ -1,6 +1,7 @@
 ---
 import { ArrowUpRight, ChevronDown } from "@lucide/astro";
 import type { ExperienceEntry } from "../../data/experience";
+import PlatformIcon from "../PlatformIcon.astro";
 
 interface Props {
   entries: ExperienceEntry[];
@@ -37,20 +38,19 @@ const { entries } = Astro.props;
                 <div class="timeline-title-row">
                   <h3>{entry.organization}</h3>
                   {entry.link && (
+                    entry.link.map((en) => 
                     <a
                       class="timeline-link"
-                      href={entry.link.href}
+                      href={en.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${entry.organization} — ${entry.link.label} (opens in a new tab)`}
-                      title={`${entry.organization} — ${entry.link.label}`}
+                      aria-label={`${entry.organization} — ${en.label} (opens in a new tab)`}
+                      title={`${entry.organization} — ${en.label}`}
                     >
-                      <ArrowUpRight
-                        size={13}
-                        stroke-width={2.2}
-                        aria-hidden="true"
-                      />
+                      <PlatformIcon platform={en.type} />
                     </a>
+                    
+                  )
                   )}
                 </div>
               </div>

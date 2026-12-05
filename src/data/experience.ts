@@ -1,6 +1,9 @@
+import type { ContentPlatform } from "@/lib/platforms";
+
 export interface ExperienceLink {
   label: string;
   href: string;
+  type: ContentPlatform;
 }
 
 export interface ExperienceEntry {
@@ -12,7 +15,7 @@ export interface ExperienceEntry {
   summary: string;
   highlights?: string[];
   stack?: string[];
-  link?: ExperienceLink;
+  link?: ExperienceLink[];
 }
 
 // Work history only. Education lives in src/data/about.ts.
@@ -33,7 +36,7 @@ export const experience: ExperienceEntry[] = [
       "Worked with clients at Tata Telecom, Vodafone Qatar, BITS Pilani."
     ],
     stack: ["Next.js", "AWS", "Convex", "VectorDB", "Docker"],
-    link: { label: "Website", href: "https://hellotars.com/" },
+    link: [{ label: "Website", href: "https://hellotars.com/", type: "website" }, {label: "Linkedin", href: "https://www.linkedin.com/company/tars", type: "linkedin"}],
   },
   {
     role: "Frontend Developer",
@@ -49,7 +52,7 @@ export const experience: ExperienceEntry[] = [
       "Improved Lighthouse performance scores across core learning suites to 98+",
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Redux"],
-    link: { label: "LinkedIn", href: "https://www.linkedin.com/company/edvora/" },
+    link: [{ label: "LinkedIn", href: "https://www.linkedin.com/company/edvora/", type: "linkedin" }],
   },
   {
     role: "Frontend Intern",
@@ -65,6 +68,6 @@ export const experience: ExperienceEntry[] = [
       "Developed automated client-side validation suites",
     ],
     stack: ["JavaScript", "React", "HTML5/CSS3", "REST Integration"],
-    link: { label: "Website", href: "https://www.trademarkia.in/" },
+    link: [{ label: "Website", href: "https://www.trademarkia.in/", type: "website" }, {label: "LinkedIn", href: "https://in.linkedin.com/company/trademarkia", type: "linkedin"}],
   },
 ];
