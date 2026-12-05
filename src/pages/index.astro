@@ -25,7 +25,7 @@ const expDelta = new Date(Date.now()).getFullYear() - 2019
   <section class="hero" id="top">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Software Engineer // Fulllstack Developer</p>
+        <p class="eyebrow">Software Engineer // Fullstack Developer</p>
         <div class="typewriter">
           <h1>{site.tagline}</h1>
         </div>
@@ -42,7 +42,9 @@ const expDelta = new Date(Date.now()).getFullYear() - 2019
           </div>
           <div>
             <dt>Based In</dt>
-            <dd>&#x1F1EE;&#x1F1F3;</dd>
+            <dd>
+              <img src="/src/assets/india-flag.svg" width="24px" alt="&#x1F1EE;&#x1F1F3;" title="&#x1F1EE;&#x1F1F3;"/>
+            </dd>
           </div>
           <div>
             <dt>Status</dt>
@@ -98,8 +100,7 @@ const expDelta = new Date(Date.now()).getFullYear() - 2019
           <ExperienceTimeline entries={experience} />
         ) : (
           <p class="empty-state">
-            No experience entries yet. Add verified roles in{" "}
-            <code>src/data/experience.ts</code>.
+            No experience entries yet. Please check back later.
           </p>
         )}
       </div>
@@ -121,8 +122,7 @@ const expDelta = new Date(Date.now()).getFullYear() - 2019
         <ProjectBento projects={projects} />
       ) : (
         <p class="empty-state">
-          No published projects yet. Add an MDX file in{" "}
-          <code>src/content/projects/</code> and set <code>draft: false</code>.
+          No published projects yet. Please check back later.
         </p>
       )}
     </div>
@@ -134,7 +134,7 @@ const expDelta = new Date(Date.now()).getFullYear() - 2019
         <SectionHeading
           eyebrow="04 // Content"
           title="Field notes."
-          description="Occasional notes on interfaces, systems, and the work behind them."
+          description="Occasionally I like to create videos and content around my non-technical interests as well. Click on the posts below to get a behind the scenes look at each one."
         />
         <ButtonLink href="/content/" variant="ghost">All content →</ButtonLink>
       </div>
@@ -143,8 +143,7 @@ const expDelta = new Date(Date.now()).getFullYear() - 2019
         <ContentList posts={posts} />
       ) : (
         <p class="empty-state">
-          No published content yet. Add an MDX file in{" "}
-          <code>src/content/posts/</code> and set <code>draft: false</code>.
+          No published content yet. Maybe the dog ate it?
         </p>
       )}
     </div>
@@ -155,8 +154,8 @@ const expDelta = new Date(Date.now()).getFullYear() - 2019
       <div>
         <SectionHeading
           eyebrow="05 // Contact"
-          title="Send a signal."
-          description="For project questions, collaboration, or a simple hello, use email. No form backend required."
+          title="Send out a signal."
+          description="Feel free to get in touch via email or linkedin. Ask me about my projects, content or just say hello!"
         />
         <a class="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
       </div>
@@ -281,7 +280,7 @@ const expDelta = new Date(Date.now()).getFullYear() - 2019
   .hero-facts dd {
     margin: var(--space-2) 0 0;
     color: var(--color-text);
-    font-size: 0.85rem;
+    font-size: 1rem;
     line-height: 1.35;
   }
 

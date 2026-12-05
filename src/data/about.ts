@@ -24,7 +24,7 @@ export const education: EducationRecord = {
   startYear: new Date(2019, 0, 1),
   endYear: new Date(2023, 0, 1),
   description:
-    "Graduated with Honours, with a focus on real-time software systems and product architecture. My projects combined hardware and software, and hackathons sharpened my communication and team-management skills.",
+    "Graduated with Honours, with a focus on real-time software systems and product architecture. I had the opportunity to work on hardware integrated projects and hackathons sharpened my communication and team-management skills.",
   highlights: [
     "Member, CodeChef VIT Chapter",
     "Selected for Saitama University Summer Program (2022)",

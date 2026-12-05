@@ -18,12 +18,8 @@ const { data } = post;
   <article class="post">
     <header class="container post-header">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/content/">Content</a>
-        <span aria-hidden="true">/</span>
-        <span>{data.title}</span>
+        <a href="/content/">Back to Content</a>
       </nav>
-
-      <p class="eyebrow">Content / {formatDate(data.publishedAt)}</p>
       <h1>{data.title}</h1>
       <p class="post-summary">{data.description}</p>
 
@@ -46,9 +42,9 @@ const { data } = post;
         rel="noopener noreferrer"
         aria-label={`${contentPlatformCta[data.platform]} — ${data.title} (opens in a new tab)`}
       >
-        <PlatformIcon platform={data.platform} size={14} />
+        <PlatformIcon platform={data.platform} size={24} />
         <span>{contentPlatformCta[data.platform]}</span>
-        <ArrowUpRight size={13} stroke-width={1.8} aria-hidden="true" />
+        <ArrowUpRight size={24} stroke-width={1.8} aria-hidden="true" />
       </a>
     </header>
 
@@ -75,7 +71,7 @@ const { data } = post;
     margin-block-end: var(--space-6);
     color: var(--color-text-muted);
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.8rem;
   }
 
   .breadcrumb a {
@@ -125,7 +121,7 @@ const { data } = post;
     margin-block-start: var(--space-5);
     color: var(--color-accent);
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.8rem;
     text-decoration: none;
   }
 
