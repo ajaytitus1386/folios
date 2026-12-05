@@ -9,14 +9,14 @@ const projects = await getVisibleProjects();
 
 <BaseLayout
   title="Projects"
-  description="Selected projects, case studies, and experiments."
+  description="Deep dives into some of my key projects."
 >
   <section class="page-header">
     <div class="container">
       <SectionHeading
-        eyebrow="Archive / Projects"
+        eyebrow="Archive // Projects"
         title="Selected work."
-        description="Case studies are stored as local MDX. Drafts are visible only while running the development server."
+        description="Here you'll find a collection of projects, live applications and experiments I've undertaken over the years."
       />
     </div>
   </section>
@@ -27,8 +27,7 @@ const projects = await getVisibleProjects();
         <ProjectGrid projects={projects} />
       ) : (
         <p class="empty-state">
-          No published projects yet. Add an MDX file in{" "}
-          <code>src/content/projects/</code> and set <code>draft: false</code>.
+          No published projects yet. Might be lost in deep space.
         </p>
       )}
     </div>

@@ -16,12 +16,10 @@ const { data } = project;
   <article class="project">
     <header class="container project-header">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/projects/">Projects</a>
-        <span aria-hidden="true">/</span>
-        <span>{data.title}</span>
+        <a href="/projects/">Back to Projects</a>
       </nav>
 
-      <p class="eyebrow">Case study / {data.status}</p>
+      <p class="eyebrow">Case study // {data.status}</p>
       <h1>{data.title}</h1>
       <p class="project-summary">{data.description}</p>
 
@@ -38,7 +36,7 @@ const { data } = project;
         )}
         <div>
           <dt>Stack</dt>
-          <dd>{data.stack.join(" / ")}</dd>
+          <dd>{data.stack.join(" • ")}</dd>
         </div>
       </dl>
 
@@ -81,12 +79,13 @@ const { data } = project;
 
     <div class="container project-content">
       <div class="prose"><slot /></div>
-      <aside class="project-aside">
+      <!-- Don't really want this aside - not enough text for a table of contents - maybe some live stats later -->
+      <!-- <aside class="project-aside">
         <p class="eyebrow">Project signal</p>
         <p>Status: {data.status}</p>
         {data.year && <p>Year: {data.year}</p>}
         <p>Stack: {data.stack.join(", ")}</p>
-      </aside>
+      </aside> -->
     </div>
   </article>
 </BaseLayout>
