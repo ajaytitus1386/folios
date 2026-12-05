@@ -1,50 +1,68 @@
 ---
 title: "Screendle"
-description: "Vestibulum id ligula porta felis euismod semper. Donec ullamcorper nulla non metus auctor fringilla."
-draft: true
-tags: ["interactive", "nextjs", "ui"]
-role: "Placeholder role. Replace with your verified contribution."
+description: "Daily movie guessing web app inspired by Wordle. Offers two modes: Classic and Scales for a quick experience."
+draft: false
+year: 2026
+tags: ["movies", "daily", "wordle", "deduction"]
+role: "Sole Developer"
 status: active
-stack: ["Next.js", "TypeScript", "Tailwind CSS", "REST API"]
+stack: ["Svelte", "TypeScript", "TMDB", "Cloudflare"]
 featured: true
-order: 40
-category: "Interactive"
-descriptor: "Screen game"
+order: 20
+category: "Daily"
+descriptor: "Guess the Movie"
 bento: standard
 accent: coral
 cover: ./screendle/cover.webp
-coverAlt: "Placeholder Screendle cover with stacked cyan screens and a play control."
+coverAlt: "Screendle cover page"
+liveUrl: "https://screendle.ajaytitus.com/"
 ---
 
 import Callout from "../../components/mdx/Callout.astro";
 
-<Callout tone="amber" title="Placeholder case study">
-  Lorem ipsum and the local cover art are temporary. Replace this with verified
-  scope, approach, and outcomes before setting `draft: false`.
+<Callout tone="amber" title="Can I try this?">
+  Yes, you can jump right in without any sign up. Try out the **Scales** mode for a faster and simple experience. **Classic** mode will challenge your movie deduction ability if you are up to the task. Send it to your friends and see if they can beat your record today. Check back another day for a new setup of challenges.
 </Callout>
 
-## Context
+## Premise
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas faucibus mollis
-interdum. Donec sed odio dui. Nulla vitae elit libero, a pharetra augue.
+I've been playing Wordle on and off since its release in 2021 and have often boasted my better attempts to my friends (while omitting any less than favorable attempts).
+If you haven't heard of Wordle before, its a daily guessing game where a random five letter word is chosen and users must guess it in under 6 attempts. Each attempt will give you clues on whether any letters are present or mispositioned in comparison to the target word.
 
-## Role and scope
+So in that vein, I based this app around the concept of guessing movies, where each guess would give you clues about its genres, release, IMDb score, etc, that help you deduce what the target movie is.
+While testing the app, I found it to be quite difficult given you need to guess one of 1000s of possible Hollywood movies. To add an easier option, I came up with Scales, a simple this-or-that mode where you pick the higher rated movie of 10 pairs of movies.
 
-Cras mattis consectetur purus sit amet fermentum. Aenean eu leo quam.
-Pellentesque ornare sem lacinia quam venenatis vestibulum.
 
-## Approach and tradeoffs
+## Architecture
 
-Donec id elit non mi porta gravida at eget metus. Integer posuere erat a ante
-venenatis dapibus posuere velit aliquet. Etiam porta sem malesuada magna mollis
-euismod.
+The two main requirements of this app are:
+1. A structured database of movies with metrics about their genre, scores, directors and so on. TMDB and OMDB were two of the main sources of data.
+2. A random daily system that would select the target movie for Classic and 10 pairs of movies for Scales.
 
-## Outcomes
+### Database
 
-Sed posuere consectetur est at lobortis. Morbi leo risus, porta ac consectetur
-ac, vestibulum at eros. Curabitur blandit tempus porttitor.
+The movie data has pretty simple structure with only about a dozen parameters, but the real challenge was the scale of the database.
 
-## Lessons
+*How many movies exist in the world?*
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam quis risus eget
-urna mollis ornare vel eu leo.
+A lot. Too many for it to be fun to try to guess one movie out of all of them. So I decided to restrict the database to the top 5000 movies from my selected data sources. This provides a feasible list and ensures they are likely to be recognizable by most players.
+
+Cloudflare's D1 database was the option I went with since it was fast, simple and part of the same ecosystem of the web app's hosting stack.
+
+### Daily Schedule
+
+Every day needs a different set of target movies. Rather than having a dedicated web service pick these every day, a Github Workflow runs every 180 days and drafts a seeded schedule for the next 6 months. It avoids repeat movies in that period and reduces the cost of daily computations.
+
+## The User Interface
+
+Designing an appealing and accessible interface was tricky here. Unlike Wordle which deals 5 letters, movies have a lot more variables to guess from. I knew from the get-go that using colors to depict good versus bad guesses would be necessary.
+Since some of the properties were numeric such as the year and score, I introduced a linear higher/lower indicator to give the player an idea of which direction to make their next guess on. 
+
+There are some drawbacks however: Scores are very a subjective reading, especially when trying to narrow down a guess. Genres can also be confusing as they are a list of subjective tags.
+Regardless I opted to keep these properties in because they help the initial guess form shape. Through some external testing, I saw that most of the best attempts came from the objective properties such as the Director and Release Year.
+
+After some testing, I decided to add a few suggested guesses to the search bar. The players in the first couple of tests had trouble picking a starting movie while looking at a blank board. By design, these suggestions will never contain the actual target movie.
+
+## Outcome
+
+All in all, a fun project that I still return to every so often. I'm particularly happy with its self-sufficiency to work on its own.
