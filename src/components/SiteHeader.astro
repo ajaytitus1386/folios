@@ -235,6 +235,13 @@ const hasRadio = features.radio;
       });
     });
   }
+
+  const route = window.location
+  const header = document.querySelector(".site-header")
+
+  if(route.pathname != "/" && header) {
+    header.classList.add("disable-header-animation")
+  }
 </script>
 
 <style>
@@ -249,6 +256,10 @@ const hasRadio = features.radio;
     animation-timeline: scroll(root);
     animation-fill-mode: forwards;
     animation-range: 400px 800px;
+  }
+
+  .disable-header-animation {
+    animation: none !important;
   }
 
   @keyframes changeHeader {

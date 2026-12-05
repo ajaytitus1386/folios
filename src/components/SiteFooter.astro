@@ -11,7 +11,7 @@ const footerSocial = site.social.filter((link) => link.icon === "github");
     <div>
       <p class="footer-name">{site.name}</p>
       <p class="footer-note">
-        <span class="mono">© {year}</span> · Built with Astro and local content.
+        <span class="mono">© {year}</span> · Built with Astro.
       </p>
     </div>
 
@@ -26,7 +26,6 @@ const footerSocial = site.social.filter((link) => link.icon === "github");
             target="_blank"
           >
             <SocialIcon name={link.icon} size={15} />
-            <span>{link.label}</span>
           </a>
         ))
       }

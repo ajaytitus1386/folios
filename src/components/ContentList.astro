@@ -47,22 +47,16 @@ const { posts } = Astro.props;
             </a>
           </div>
 
-          <div class="content-thumb" aria-hidden="true">
-            {data.cover ? (
+          {data.cover && <div class="content-thumb" aria-hidden="true">
               <Image
                 src={data.cover}
                 alt=""
                 widths={[160, 240, 320, 480]}
-                sizes="(max-width: 48rem) 84px, 120px"
+                sizes="(max-width: 48rem) 84px, 240px"
                 loading="lazy"
                 decoding="async"
               />
-            ) : (
-              <span class="content-thumb__fallback">
-                <PlatformIcon platform={data.platform} size={22} />
-              </span>
-            )}
-          </div>
+          </div>}
         </li>
       );
     })
@@ -79,7 +73,7 @@ const { posts } = Astro.props;
 
   .content-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0,0.2fr);
     gap: clamp(1rem, 3vw, 2.5rem);
     align-items: start;
     padding-block: var(--space-6);
@@ -153,7 +147,8 @@ const { posts } = Astro.props;
 
   .content-thumb {
     display: grid;
-    width: clamp(5.25rem, 9vw, 7.5rem);
+    width: 100%;
+    margin: auto 0;
     aspect-ratio: 4 / 3;
     place-items: center;
     overflow: hidden;
@@ -185,12 +180,12 @@ const { posts } = Astro.props;
 
   @media (max-width: 40rem) {
     .content-row {
-      grid-template-columns: minmax(0, 1fr) 5rem;
+      grid-template-columns: minmax(0, 1fr) 8rem;
       gap: var(--space-4);
     }
 
     .content-thumb {
-      width: 5rem;
+      width: 8rem;
     }
 
     .content-cta {
