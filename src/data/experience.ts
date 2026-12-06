@@ -60,7 +60,7 @@ export const experience: ExperienceEntry[] = [
     start: "05/2022",
     end: "07/2022",
     summary:
-      "Tradmarkia was my first experience working with a large and sensitive codebase; I helped build the frontend for a prototype trademark search engine that aggregates 5 global trademark repositories. I made the search, dashboard, and admin pages responsive, and integrated the attorney admin panel with the backend APIs used to process customer requests.",
+      "Trademarkia was my first experience working with a large and sensitive codebase alongside a team of 6 other developers; I helped build the frontend for a prototype trademark search engine that aggregates 5 global trademark repositories. I made the search, dashboard, and admin pages responsive, and integrated the attorney admin panel with the backend APIs used to process customer requests.",
     highlights: [
       "Built frontend features for a prototype search engine aggregating 5 global trademark repositories.",
       "Introduced responsive design across Search, Dashboard, and supporting pages.",
