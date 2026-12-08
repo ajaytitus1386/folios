@@ -252,7 +252,7 @@ Keep the URL identical in `src/data/site.ts` and `astro.config.mjs`.
 
 The matching classes live in `src/pages/index.astro` (`contact-link--bone`, `contact-link--teal`, `contact-link--coral`). Brand icons come from `SocialIcon.astro`. The drawer shows GitHub and LinkedIn icon links, while the footer intentionally filters `site.social` to GitHub only. Update the filters in `src/components/SiteHeader.astro` or `src/components/SiteFooter.astro` if that changes.
 
-`src/data/experience.ts` owns the work timeline: role, organization, location, dates, summary, expandable highlights, and stack chips. Keep entries newest-first and omit education, which lives in `src/data/about.ts`. Add only facts you can support; the current summaries and metrics are drafted from the design reference and still need owner verification.
+`src/data/experience.ts` owns the work timeline: role, organization, location, dates, summary, expandable highlights, stack chips, and optional peer notes. Keep entries newest-first and omit education, which lives in `src/data/about.ts`. Add only facts you can support; the current summaries and metrics come from the owner's resume and Tars role notes and still need owner verification.
 
 `src/data/hero.ts` owns the four optional solar bodies. Keep each `href` pointed at a real section or page.
 
@@ -263,6 +263,8 @@ The matching classes live in `src/pages/index.astro` (`contact-link--bone`, `con
 `src/components/experience/ExperienceTimeline.astro` renders the newest-first roles from `src/data/experience.ts`. A small scroll listener fills the left rail through `--timeline-progress` and marks nodes active as cards enter view. Each card uses a native `<details>` element for its extended bullet list, with a height/opacity transition on open and close. The newest role is open by default, and reduced-motion visitors get the fully drawn rail plus instant toggles.
 
 Add an optional `link: { label, href }` to a role to show a small external-link button beside the organization. Education stays in the About section and `src/data/about.ts`. The native details fallback still opens and closes without JavaScript.
+
+Each role can also include `peerNotes: [{ quote, name, role }]`, rendered as a card footer by `src/components/experience/PeerNotes.astro`; the component handles one or more notes. A note can set `avatar` to a public path such as `/avatars/name.webp` (or an absolute URL) and `linkedin` to a full profile URL. Missing avatars fall back to initials and missing LinkedIn values render no icon. Replace the current placeholder notes and get each person's approval before publishing; do not invent quotes.
 
 ## Projects bento
 
