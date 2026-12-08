@@ -15,6 +15,7 @@ import { education, skillGroups } from "../data/about";
 import EducationCard from "../components/about/EducationCard.astro";
 import SkillCard from "../components/about/SkillCard.astro";
 import ExperienceTimeline from "../components/experience/ExperienceTimeline.astro";
+import indiaFlag from "../assets/india-flag.svg";
 
 const projects = await getFeaturedProjects();
 const posts = (await getVisiblePosts()).slice(0, 3);
@@ -43,7 +44,7 @@ const expDelta = new Date(Date.now()).getFullYear() - 2019
           <div>
             <dt>Based In</dt>
             <dd>
-              <img src="/src/assets/india-flag.svg" width="24px" alt="&#x1F1EE;&#x1F1F3;" title="&#x1F1EE;&#x1F1F3;"/>
+              <img src={indiaFlag.src} width="24" height="24" alt="India" />
             </dd>
           </div>
           <div>

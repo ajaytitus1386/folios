@@ -331,7 +331,7 @@ To change the breakpoint, update the `64rem` media queries and the mobile `chang
 - `draft: true` is the safe default.
 - Drafts appear in `npm run dev`; archive cards carry a Draft badge while the homepage bento omits it.
 - Production builds include only `draft: false`.
-- Content entries also require `publishedAt <= build time`.
+- Content entries also require `publishedAt` on or before the build date in `site.timeZone` (`Asia/Kolkata`).
 - The same predicate drives indexes, detail routes, homepage cards, RSS, and sitemap.
 - Change the policy in `src/lib/content.ts`, not in individual pages.
 

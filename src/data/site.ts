@@ -24,6 +24,8 @@ export const site = {
     "I care about clear interfaces, maintainable systems, and the small details that make software feel considered. This site collects selected projects and content.",
   // Replace with the approved production origin. Keep astro.config.mjs in sync.
   url: "https://folios.ajaytitus1386.workers.dev",
+  // Calendar dates are interpreted in the author's timezone, not the visitor's.
+  timeZone: "Asia/Kolkata",
   // Verify these contact details before publishing.
   email: "ajaytitus1386@gmail.com",
   social: [
