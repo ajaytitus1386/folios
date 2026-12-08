@@ -27,8 +27,7 @@ const posts = await getVisiblePosts();
         <ContentList posts={posts} />
       ) : (
         <p class="empty-state">
-          No published content yet. Add an MDX file in{" "}
-          <code>src/content/posts/</code> and set <code>draft: false</code>.
+          No published content yet. Please check back later.
         </p>
       )}
     </div>
