@@ -6,6 +6,16 @@ export interface ExperienceLink {
   type: ContentPlatform;
 }
 
+export interface ExperiencePeerNote {
+  quote: string;
+  name: string;
+  role: string;
+  /** Optional public path or absolute URL. Falls back to initials. */
+  avatar?: string;
+  /** Optional full LinkedIn profile URL. */
+  linkedin?: string;
+}
+
 export interface ExperienceEntry {
   role: string;
   organization: string;
@@ -16,11 +26,17 @@ export interface ExperienceEntry {
   highlights?: string[];
   stack?: string[];
   link?: ExperienceLink[];
+  peerNotes?: ExperiencePeerNote[];
 }
 
 // Work history only. Education lives in src/data/about.ts.
 // Copy and metrics are sourced from the owner's September 2023 resume and
 // Tars role notes. Verify dates and claims before publishing.
+//
+// Peer notes are optional. To add a photo or profile link, set `avatar` to a
+// public path such as "/avatars/name.webp" (or an absolute URL) and `linkedin`
+// to the full profile URL. Quote text is plain; the UI adds quotation marks.
+// Replace the placeholder copy before publishing.
 export const experience: ExperienceEntry[] = [
   {
     role: "Fullstack Developer",
@@ -33,6 +49,15 @@ export const experience: ExperienceEntry[] = [
       "Brought company website load times under 3 seconds achieving positive Core Web Vitals score for 80 percentile of visitors.",
       "Mentored 4 interns across the engineering team.",
       "Delivered work for Tata Telecom, Vodafone Qatar, and BITS Pilani.",
+    ],
+    peerNotes: [
+      {
+        quote:
+          "Ajay's quality of work is honestly among the best in the entire engineering team. His attention to quality is excellent, and I really appreciate this standard - it's one of his strongest assets.",
+        name: "Vinit Agrawal",
+        role: "Founder, CTO",
+        linkedin: "https://www.linkedin.com/in/vinitagr"
+      },
     ],
     stack: ["Next.js", "AWS", "Convex", "VectorDB", "Docker"],
     link: [{ label: "Website", href: "https://hellotars.com/", type: "website" }, {label: "Linkedin", href: "https://www.linkedin.com/company/tars", type: "linkedin"}],
@@ -50,6 +75,15 @@ export const experience: ExperienceEntry[] = [
       "Added i18n and l10n support to the all 5 suites of the application, reaching 50 paying customers.",
       "Fixed duplicated, stacked React components to bring app page loads under 3 seconds.",
     ],
+    peerNotes: [
+      {
+        quote:
+          "During his time at Edvora, Ajay was consistent and attentive to detail in his work.",
+        name: "Rahul Jha",
+        role: "Lead Engineer",
+        linkedin: "https://www.linkedin.com/in/rahulj-642/"
+      },
+    ],
     stack: ["Next.js", "Chakra UI", "Redux", "Jira"],
     link: [{ label: "LinkedIn", href: "https://www.linkedin.com/company/edvora/", type: "linkedin" }],
   },
@@ -66,7 +100,16 @@ export const experience: ExperienceEntry[] = [
       "Introduced responsive design across Search, Dashboard, and supporting pages.",
       "Integrated frontend and backend APIs for the attorney admin panel used to process customer requests.",
     ],
-    stack: ["Next.js", "Tailwind CSS", "Turbo"],
+    peerNotes: [
+      {
+        quote:
+          "I found that he always completed his work on time and was ready to make the changes at the oddest of hours within the strictest deadlines. During the period of his internship with us, he had been exposed to different processes and was found diligent, hardworking and inquisitive.",
+        name: "Navaneetha Krishnan",
+        role: "Human Resource Manager",
+        linkedin: "https://www.linkedin.com/in/navaneetha-72607311a/"
+      },
+    ],
+    stack: ["Next.js", "Tailwind CSS", "MongoDB", "Turbo"],
     link: [{ label: "Website", href: "https://www.trademarkia.in/", type: "website" }, {label: "LinkedIn", href: "https://in.linkedin.com/company/trademarkia", type: "linkedin"}],
   },
 ];

@@ -2,6 +2,7 @@
 import { ChevronDown } from "@lucide/astro";
 import type { ExperienceEntry } from "../../data/experience";
 import PlatformIcon from "../PlatformIcon.astro";
+import PeerNotes from "./PeerNotes.astro";
 
 interface Props {
   entries: ExperienceEntry[];
@@ -92,6 +93,13 @@ const { entries } = Astro.props;
                   <li>{technology}</li>
                 ))}
               </ul>
+            )}
+
+            {entry.peerNotes && entry.peerNotes.length > 0 && (
+              <PeerNotes
+                notes={entry.peerNotes}
+                organization={entry.organization}
+              />
             )}
           </article>
         </li>
