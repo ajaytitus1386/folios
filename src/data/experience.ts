@@ -43,8 +43,9 @@ export const experience: ExperienceEntry[] = [
     organization: "Tarsense Technologies",
     location: "Bengaluru, IN",
     start: "11/2023",
+    end: "07/2026",
     summary:
-      "At Tars, I worked across 3 engineering subteam and frequently was the go-between for the Marketing, Sales, and Customer Support teams. I owned the company website and its blog, which was more than 1,000 article pages across 3 platforms, built the AI Tool library and OAuth System within the internal admin dashboard, and maintained the customer-facing app used by hundreds of people each day.",
+      "At Tars, I worked across 3 engineering subteams and frequently was the go-between for the Marketing, Sales, and Customer Support teams. I owned the company website and its blog, which was more than 1,000 article pages across 3 platforms, built the AI Tool library and OAuth System within the internal admin dashboard, and maintained the customer-facing app used by hundreds of people each day.",
     highlights: [
       "Brought company website load times under 3 seconds achieving positive Core Web Vitals score for 80 percentile of visitors.",
       "Mentored 4 interns across the engineering team.",
@@ -73,7 +74,7 @@ export const experience: ExperienceEntry[] = [
     highlights: [
       "Closed 166 bug tickets — an average of 32 per month — within an Agile workflow.",
       "Added i18n and l10n support to the all 5 suites of the application, reaching 50 paying customers.",
-      "Fixed duplicated, stacked React components to bring app page loads under 3 seconds.",
+      "Fixed duplicated, stacked React components to bring app page loads within 2 seconds.",
     ],
     peerNotes: [
       {
@@ -94,7 +95,7 @@ export const experience: ExperienceEntry[] = [
     start: "05/2022",
     end: "07/2022",
     summary:
-      "Trademarkia was my first experience working with a large and sensitive codebase alongside a team of 6 other developers; I helped build the frontend for a prototype trademark search engine that aggregates 5 global trademark repositories. I made the search, dashboard, and admin pages responsive, and integrated the attorney admin panel with the backend APIs used to process customer requests.",
+      "Trademarkia was my first experience working with a large and sensitive codebase alongside a team of 6 other developers; I helped build the frontend for a prototype trademark search engine that aggregates 5 global trademark repositories. I made the search, dashboard, and admin pages responsive; and integrated the attorney admin panel with the backend APIs used to process customer requests.",
     highlights: [
       "Built frontend features for a prototype search engine aggregating 5 global trademark repositories.",
       "Introduced responsive design across Search, Dashboard, and supporting pages.",
@@ -103,7 +104,7 @@ export const experience: ExperienceEntry[] = [
     peerNotes: [
       {
         quote:
-          "I found that he always completed his work on time and was ready to make the changes at the oddest of hours within the strictest deadlines. During the period of his internship with us, he had been exposed to different processes and was found diligent, hardworking and inquisitive.",
+          "I found that Ajay always completed his work on time and was ready to make the changes at the oddest of hours within the strictest deadlines. During the period of his internship with us, he had been exposed to different processes and was found diligent, hardworking and inquisitive.",
         name: "Navaneetha Krishnan",
         role: "Human Resource Manager",
         linkedin: "https://www.linkedin.com/in/navaneetha-72607311a/"
