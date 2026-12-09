@@ -249,9 +249,15 @@ const hasRadio = features.radio;
     backdrop-filter: blur(14px);
 
     animation: changeHeader linear both;
-    animation-timeline: scroll(root);
     animation-fill-mode: forwards;
     animation-range: 400px 800px;
+  }
+
+  /* Keep the scroll timeline separate. Combining it into the animation
+     shorthand produces an invalid value after production minification,
+     which drops the header animation entirely. */
+  .site-header[data-site-header] {
+    animation-timeline: scroll(root);
   }
 
   .disable-header-animation {
